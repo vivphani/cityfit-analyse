@@ -6,3 +6,4 @@ scikit-learn
 sqlalchemy
 pydantic
 python-multipart
+pdfplumber

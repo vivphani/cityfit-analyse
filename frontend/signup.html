@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — CityFit Analyse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <script src="nav.js"></script>
+  <script>renderNav('');</script>
+
+  <div class="form-page">
+    <div class="form-card">
+      <div style="text-align:center;margin-bottom:1.5rem;font-size:2rem">✨</div>
+      <h2 style="text-align:center">Create Account</h2>
+      <p class="subtitle" style="text-align:center">Save your searches and get personalized city recommendations</p>
+
+      <div id="alert" class="hidden"></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="full_name">Full Name</label>
+          <input type="text" id="full_name" placeholder="Ravi Kumar" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="username">Username *</label>
+          <input type="text" id="username" placeholder="ravikumar123" autocomplete="username">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" placeholder="ravi@example.com" autocomplete="email">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="password">Password *</label>
+          <input type="password" id="password" placeholder="Min 6 characters" autocomplete="new-password">
+        </div>
+        <div class="form-group">
+          <label for="confirm">Confirm Password *</label>
+          <input type="password" id="confirm" placeholder="Re-enter password" autocomplete="new-password">
+        </div>
+      </div>
+
+      <button class="btn btn-primary w-full" id="signup-btn" onclick="doSignup()">Create My Account →</button>
+
+      <div class="form-divider">or</div>
+      <a href="preferences.html" class="btn btn-outline w-full" style="justify-content:center">Continue Without Account</a>
+
+      <div class="form-link">Already have an account? <a href="login.html">Log in</a></div>
+    </div>
+  </div>
+
+  <script>
+    if (getUser()) window.location.href = 'profile.html';
+
+    async function doSignup() {
+      const full_name = document.getElementById('full_name').value.trim();
+      const username  = document.getElementById('username').value.trim();
+      const email     = document.getElementById('email').value.trim();
+      const password  = document.getElementById('password').value;
+      const confirm   = document.getElementById('confirm').value;
+      const btn       = document.getElementById('signup-btn');
+
+      if (!username || !email || !password) { showAlert('Please fill all required fields.', 'error'); return; }
+      if (password.length < 6) { showAlert('Password must be at least 6 characters.', 'error'); return; }
+      if (password !== confirm) { showAlert('Passwords do not match.', 'error'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAlert('Please enter a valid email.', 'error'); return; }
+
+      btn.textContent = 'Creating account…';
+      btn.disabled = true;
+
+      try {
+        await apiFetch('/auth/signup', {
+          method: 'POST',
+          body: JSON.stringify({ username, email, password, full_name }),
+        });
+        // Auto-login
+        const data = await apiFetch('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ username, password }),
+        });
+        setUser(data);
+        showToast('Account created! Welcome, ' + (full_name || username) + '!', 'success');
+        setTimeout(() => window.location.href = 'preferences.html', 900);
+      } catch (err) {
+        showAlert(err.message || 'Signup failed. Try a different username or email.', 'error');
+        btn.textContent = 'Create My Account →';
+        btn.disabled = false;
+      }
+    }
+
+    function showAlert(msg, type) {
+      const el = document.getElementById('alert');
+      el.className = `alert alert-${type}`;
+      el.textContent = msg;
+    }
+  </script>
+</body>
+</html>

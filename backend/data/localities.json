@@ -1,0 +1,1116 @@
+{
+  "bangalore": [
+    {
+      "id": "koramangala",
+      "city_id": "bangalore",
+      "name": "Koramangala",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 50, "safety": 72, "internet": 92, "climate": 83, "nightlife": 86, "culture": 70 },
+      "property_types": ["flat", "villa", "studio", "independent"],
+      "avg_rent": { "studio": 14000, "1bhk": 22000, "2bhk": 38000, "3bhk": 62000, "villa": 90000 },
+      "avg_buy_price_sqft": 8800,
+      "highlights": ["Startup capital of India", "Top-tier restaurants & cafes", "Metro connectivity", "Sony World Junction buzzing with energy"],
+      "vibe": "Young professional paradise with startup energy",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Priya Sharma", "company": "Koramangala Realty Solutions", "phone": "+91 98450 12345", "email": "priya.sharma@koramanrealty.in", "specialization": "Premium Apartments & Villas", "experience": "8 years", "rating": 4.7, "languages": ["Kannada", "English", "Hindi"] },
+        { "name": "Arjun Nair", "company": "City Nest Properties", "phone": "+91 87654 32109", "email": "arjun@citynest.in", "specialization": "Studio & 1BHK Rentals", "experience": "5 years", "rating": 4.5, "languages": ["Kannada", "English", "Malayalam"] }
+      ]
+    },
+    {
+      "id": "indiranagar",
+      "city_id": "bangalore",
+      "name": "Indiranagar",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 48, "safety": 74, "internet": 90, "climate": 83, "nightlife": 84, "culture": 76 },
+      "property_types": ["flat", "studio", "independent"],
+      "avg_rent": { "studio": 15000, "1bhk": 24000, "2bhk": 40000, "3bhk": 65000, "villa": 95000 },
+      "avg_buy_price_sqft": 9200,
+      "highlights": ["100 Feet Road nightlife", "CMH Road boutiques", "Top music venues", "Metro station"],
+      "vibe": "Upscale bohemian with a social heartbeat",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Deepak Rao", "company": "Indiranagar Living Spaces", "phone": "+91 99006 45678", "email": "deepak.rao@indiralivings.com", "specialization": "Luxury Flats & Studios", "experience": "10 years", "rating": 4.8, "languages": ["Kannada", "English"] },
+        { "name": "Sneha Menon", "company": "Urban Homes Bangalore", "phone": "+91 76543 21098", "email": "sneha@urbanhomes.in", "specialization": "Short-term & Long-term Rentals", "experience": "4 years", "rating": 4.4, "languages": ["Kannada", "English", "Malayalam"] }
+      ]
+    },
+    {
+      "id": "whitefield",
+      "city_id": "bangalore",
+      "name": "Whitefield",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 56, "safety": 68, "internet": 87, "climate": 80, "nightlife": 60, "culture": 58 },
+      "property_types": ["villa", "flat", "apartment"],
+      "avg_rent": { "studio": 11000, "1bhk": 18000, "2bhk": 30000, "3bhk": 48000, "villa": 80000 },
+      "avg_buy_price_sqft": 6500,
+      "highlights": ["ITPL Tech Park", "Phoenix Marketcity", "International Schools", "Villa communities"],
+      "vibe": "IT corridor with gated community comfort",
+      "population_density": "Medium-High",
+      "contacts": [
+        { "name": "Ramesh Kumar", "company": "Whitefield Property Hub", "phone": "+91 97412 36589", "email": "ramesh.k@whitefieldprop.in", "specialization": "Villas & Family Homes", "experience": "12 years", "rating": 4.6, "languages": ["Kannada", "English", "Tamil"] }
+      ]
+    },
+    {
+      "id": "hsr_layout",
+      "city_id": "bangalore",
+      "name": "HSR Layout",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 58, "safety": 76, "internet": 89, "climate": 82, "nightlife": 72, "culture": 65 },
+      "property_types": ["flat", "villa", "independent"],
+      "avg_rent": { "studio": 13000, "1bhk": 21000, "2bhk": 35000, "3bhk": 55000, "villa": 85000 },
+      "avg_buy_price_sqft": 7800,
+      "highlights": ["Sector 7 cafe scene", "Great parks", "Safe family area", "Proximity to Koramangala & BTM"],
+      "vibe": "Family-friendly tech neighbourhood",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Kavitha Reddy", "company": "HSR Homes & More", "phone": "+91 86753 12490", "email": "kavitha@hsrhomes.in", "specialization": "Family Apartments", "experience": "7 years", "rating": 4.6, "languages": ["Kannada", "Telugu", "English"] }
+      ]
+    },
+    {
+      "id": "jayanagar",
+      "city_id": "bangalore",
+      "name": "Jayanagar",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 63, "safety": 80, "internet": 83, "climate": 83, "nightlife": 55, "culture": 82 },
+      "property_types": ["flat", "independent", "villa"],
+      "avg_rent": { "studio": 11000, "1bhk": 18000, "2bhk": 28000, "3bhk": 44000, "villa": 72000 },
+      "avg_buy_price_sqft": 7200,
+      "highlights": ["Old Bangalore charm", "Excellent connectivity", "Top hospitals nearby", "South Indian food heaven"],
+      "vibe": "Serene residential with old-city soul",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Suresh Gowda", "company": "Jayanagar Realty Associates", "phone": "+91 94480 78923", "email": "suresh.g@jnrrealty.in", "specialization": "Independent Houses & Apartments", "experience": "15 years", "rating": 4.9, "languages": ["Kannada", "English"] }
+      ]
+    },
+    {
+      "id": "electronic_city",
+      "city_id": "bangalore",
+      "name": "Electronic City",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 68, "safety": 70, "internet": 86, "climate": 79, "nightlife": 42, "culture": 52 },
+      "property_types": ["flat", "apartment", "villa"],
+      "avg_rent": { "studio": 9000, "1bhk": 14000, "2bhk": 22000, "3bhk": 35000, "villa": 60000 },
+      "avg_buy_price_sqft": 5500,
+      "highlights": ["Infosys & Wipro campuses", "Affordable housing", "Flyover connectivity", "Upcoming Metro"],
+      "vibe": "Budget-friendly tech township",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Anand Krishnaswamy", "company": "E-City Property Dealers", "phone": "+91 98862 54321", "email": "anand.k@ecityprops.in", "specialization": "Affordable Apartments", "experience": "6 years", "rating": 4.3, "languages": ["Kannada", "Tamil", "English"] }
+      ]
+    }
+  ],
+  "mumbai": [
+    {
+      "id": "bandra_west",
+      "city_id": "mumbai",
+      "name": "Bandra West",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 20, "safety": 68, "internet": 86, "climate": 54, "nightlife": 94, "culture": 90 },
+      "property_types": ["flat", "studio", "apartment"],
+      "avg_rent": { "studio": 30000, "1bhk": 55000, "2bhk": 90000, "3bhk": 140000, "villa": 250000 },
+      "avg_buy_price_sqft": 28000,
+      "highlights": ["Linking Road shopping", "Bollywood celebrity neighbourhood", "Carter Road promenade", "Top restaurants & bars"],
+      "vibe": "Bollywood glam meets sea-breeze cool",
+      "population_density": "Very High",
+      "contacts": [
+        { "name": "Rohit Malhotra", "company": "Bandra Luxury Homes", "phone": "+91 98200 56789", "email": "rohit.m@bandrahomes.com", "specialization": "Luxury Sea-view Flats", "experience": "14 years", "rating": 4.8, "languages": ["Hindi", "English", "Marathi"] }
+      ]
+    },
+    {
+      "id": "powai",
+      "city_id": "mumbai",
+      "name": "Powai",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 35, "safety": 75, "internet": 85, "climate": 54, "nightlife": 68, "culture": 65 },
+      "property_types": ["flat", "apartment", "villa"],
+      "avg_rent": { "studio": 22000, "1bhk": 38000, "2bhk": 65000, "3bhk": 95000, "villa": 160000 },
+      "avg_buy_price_sqft": 18000,
+      "highlights": ["Powai Lake views", "IIT Bombay campus", "Hiranandani township", "Corporate offices"],
+      "vibe": "Planned township with lake-view serenity",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Sanjay Hirani", "company": "Powai Properties", "phone": "+91 97679 34567", "email": "sanjay.h@powaiprops.in", "specialization": "Township Apartments", "experience": "11 years", "rating": 4.7, "languages": ["Hindi", "English", "Gujarati"] }
+      ]
+    },
+    {
+      "id": "andheri_west",
+      "city_id": "mumbai",
+      "name": "Andheri West",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 32, "safety": 65, "internet": 83, "climate": 54, "nightlife": 80, "culture": 76 },
+      "property_types": ["flat", "studio", "apartment"],
+      "avg_rent": { "studio": 22000, "1bhk": 38000, "2bhk": 62000, "3bhk": 95000, "villa": 165000 },
+      "avg_buy_price_sqft": 19000,
+      "highlights": ["Lokhandwala Market", "Film studios nearby", "Western Express Highway access", "Versova Beach"],
+      "vibe": "Showbiz suburb with commercial energy",
+      "population_density": "Very High",
+      "contacts": [
+        { "name": "Pooja Desai", "company": "Andheri Realty Co.", "phone": "+91 99202 11223", "email": "pooja@andherirc.in", "specialization": "Studio & 1BHK Flats", "experience": "9 years", "rating": 4.5, "languages": ["Marathi", "Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "navi_mumbai",
+      "city_id": "mumbai",
+      "name": "Navi Mumbai (Vashi)",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 48, "safety": 72, "internet": 78, "climate": 54, "nightlife": 50, "culture": 55 },
+      "property_types": ["flat", "apartment", "villa"],
+      "avg_rent": { "studio": 14000, "1bhk": 24000, "2bhk": 38000, "3bhk": 58000, "villa": 90000 },
+      "avg_buy_price_sqft": 11000,
+      "highlights": ["Planned township", "Large parks & playgrounds", "Raghuleela Mall", "APMC market"],
+      "vibe": "Planned, affordable Mumbai alternative",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Vikram Joshi", "company": "NaviMumbai Homes", "phone": "+91 98765 90123", "email": "vikram@navimumbaihomes.in", "specialization": "Family Apartments", "experience": "8 years", "rating": 4.4, "languages": ["Marathi", "Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "thane",
+      "city_id": "mumbai",
+      "name": "Thane",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 45, "safety": 70, "internet": 78, "climate": 52, "nightlife": 54, "culture": 62 },
+      "property_types": ["flat", "apartment", "villa"],
+      "avg_rent": { "studio": 12000, "1bhk": 20000, "2bhk": 33000, "3bhk": 50000, "villa": 80000 },
+      "avg_buy_price_sqft": 9500,
+      "highlights": ["Kopri Lakes", "Viviana Mall", "Good schools", "New Metro connectivity"],
+      "vibe": "Suburban family haven with lake greenery",
+      "population_density": "Medium-High",
+      "contacts": [
+        { "name": "Meera Patil", "company": "Thane Homes Direct", "phone": "+91 86520 45678", "email": "meera.p@thanehomes.in", "specialization": "Family Flats & Villas", "experience": "10 years", "rating": 4.6, "languages": ["Marathi", "Hindi", "English"] }
+      ]
+    }
+  ],
+  "delhi": [
+    {
+      "id": "hauz_khas",
+      "city_id": "delhi",
+      "name": "Hauz Khas",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 30, "safety": 58, "internet": 82, "climate": 42, "nightlife": 88, "culture": 90 },
+      "property_types": ["flat", "studio", "independent"],
+      "avg_rent": { "studio": 18000, "1bhk": 32000, "2bhk": 55000, "3bhk": 85000, "villa": 160000 },
+      "avg_buy_price_sqft": 16000,
+      "highlights": ["Hauz Khas Village art scene", "Historic reservoir", "Top nightlife in Delhi", "DLF South Ex nearby"],
+      "vibe": "Artistic, hipster enclave with royal history",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Rahul Arora", "company": "South Delhi Estates", "phone": "+91 98112 45678", "email": "rahul.a@sdestates.in", "specialization": "Premium Flats & Studios", "experience": "11 years", "rating": 4.7, "languages": ["Hindi", "English", "Punjabi"] }
+      ]
+    },
+    {
+      "id": "dwarka",
+      "city_id": "delhi",
+      "name": "Dwarka",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 48, "safety": 65, "internet": 75, "climate": 40, "nightlife": 52, "culture": 58 },
+      "property_types": ["flat", "apartment"],
+      "avg_rent": { "studio": 10000, "1bhk": 18000, "2bhk": 28000, "3bhk": 42000, "villa": 80000 },
+      "avg_buy_price_sqft": 8000,
+      "highlights": ["Planned sector layout", "Metro connectivity to airport", "Good schools", "Peaceful sectors"],
+      "vibe": "Planned residential calm with metro convenience",
+      "population_density": "Medium-High",
+      "contacts": [
+        { "name": "Punit Sharma", "company": "Dwarka Flats & Homes", "phone": "+91 97159 34567", "email": "punit.s@dwarkaflats.in", "specialization": "Affordable Family Apartments", "experience": "9 years", "rating": 4.4, "languages": ["Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "gurgaon_cyber_city",
+      "city_id": "delhi",
+      "name": "Gurgaon – Cyber City",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 32, "safety": 62, "internet": 88, "climate": 40, "nightlife": 80, "culture": 65 },
+      "property_types": ["flat", "villa", "studio"],
+      "avg_rent": { "studio": 20000, "1bhk": 35000, "2bhk": 58000, "3bhk": 90000, "villa": 170000 },
+      "avg_buy_price_sqft": 14000,
+      "highlights": ["Cyber Hub dining & nightlife", "DLF CyberCity offices", "Premium malls", "Rapid Metro"],
+      "vibe": "Corporate Millennium City buzz",
+      "population_density": "Very High",
+      "contacts": [
+        { "name": "Aditi Kapoor", "company": "Gurgaon Premium Realty", "phone": "+91 98101 23456", "email": "aditi.k@gpremiumrealty.com", "specialization": "Corporate Luxury Apartments", "experience": "13 years", "rating": 4.8, "languages": ["Hindi", "English", "Punjabi"] }
+      ]
+    },
+    {
+      "id": "vasant_kunj",
+      "city_id": "delhi",
+      "name": "Vasant Kunj",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 38, "safety": 68, "internet": 78, "climate": 42, "nightlife": 62, "culture": 70 },
+      "property_types": ["flat", "villa", "apartment"],
+      "avg_rent": { "studio": 14000, "1bhk": 26000, "2bhk": 42000, "3bhk": 68000, "villa": 130000 },
+      "avg_buy_price_sqft": 12500,
+      "highlights": ["DDA housing", "AmbienCe Mall", "Good schools & JNU nearby", "Green cover"],
+      "vibe": "Green and educated South Delhi suburb",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Neeraj Bhatia", "company": "Vasant Kunj Homes", "phone": "+91 95821 67890", "email": "neeraj.b@vkhomes.in", "specialization": "Family Villas & Flats", "experience": "8 years", "rating": 4.5, "languages": ["Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "noida_18",
+      "city_id": "delhi",
+      "name": "Noida Sector 18",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 42, "safety": 62, "internet": 80, "climate": 40, "nightlife": 70, "culture": 62 },
+      "property_types": ["flat", "apartment", "villa"],
+      "avg_rent": { "studio": 11000, "1bhk": 20000, "2bhk": 32000, "3bhk": 50000, "villa": 95000 },
+      "avg_buy_price_sqft": 9500,
+      "highlights": ["Atta Market hub", "Great Mall & nightlife", "Metro connectivity", "Tech company offices"],
+      "vibe": "NCR's most accessible tech-commercial blend",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Geeta Aggarwal", "company": "Noida Property Zone", "phone": "+91 98733 45678", "email": "geeta.a@noidapropzone.in", "specialization": "Apartments & Studios", "experience": "7 years", "rating": 4.4, "languages": ["Hindi", "English"] }
+      ]
+    }
+  ],
+  "hyderabad": [
+    {
+      "id": "banjara_hills",
+      "city_id": "hyderabad",
+      "name": "Banjara Hills",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 36, "safety": 74, "internet": 88, "climate": 52, "nightlife": 80, "culture": 80 },
+      "property_types": ["villa", "flat", "apartment"],
+      "avg_rent": { "studio": 14000, "1bhk": 24000, "2bhk": 40000, "3bhk": 65000, "villa": 120000 },
+      "avg_buy_price_sqft": 10000,
+      "highlights": ["Premium dining & shopping", "Road No. 12 nightlife", "Top hospitals", "Embassies & consulates"],
+      "vibe": "Hyderabad's Beverly Hills",
+      "population_density": "Medium-High",
+      "contacts": [
+        { "name": "Ravi Reddy", "company": "Banjara Elite Properties", "phone": "+91 99890 12345", "email": "ravi.r@banjaraelite.in", "specialization": "Luxury Villas & Apartments", "experience": "15 years", "rating": 4.9, "languages": ["Telugu", "Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "hitech_city",
+      "city_id": "hyderabad",
+      "name": "HITECH City",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 44, "safety": 70, "internet": 93, "climate": 52, "nightlife": 70, "culture": 62 },
+      "property_types": ["flat", "apartment", "studio"],
+      "avg_rent": { "studio": 11000, "1bhk": 19000, "2bhk": 32000, "3bhk": 50000, "villa": 85000 },
+      "avg_buy_price_sqft": 7500,
+      "highlights": ["Microsoft, Google, Facebook offices", "Shilparamam craft village", "Inorbit Mall", "MMTS train"],
+      "vibe": "Tech capital with global corporate energy",
+      "population_density": "Very High",
+      "contacts": [
+        { "name": "Swetha Rao", "company": "HITECH City Homes", "phone": "+91 97048 23456", "email": "swetha.r@hitechcityhomes.in", "specialization": "Serviced Apartments & Studios", "experience": "6 years", "rating": 4.5, "languages": ["Telugu", "English"] }
+      ]
+    },
+    {
+      "id": "gachibowli",
+      "city_id": "hyderabad",
+      "name": "Gachibowli",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 46, "safety": 72, "internet": 91, "climate": 52, "nightlife": 66, "culture": 62 },
+      "property_types": ["flat", "apartment"],
+      "avg_rent": { "studio": 10000, "1bhk": 17000, "2bhk": 28000, "3bhk": 44000, "villa": 75000 },
+      "avg_buy_price_sqft": 6800,
+      "highlights": ["DLF Cybercity", "ISB campus", "Football stadium", "ORR connectivity"],
+      "vibe": "Academic meets corporate excellence",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Aditya Sharma", "company": "Gachibowli Living", "phone": "+91 96540 87654", "email": "aditya.s@gachibowliliving.in", "specialization": "Tech Professional Apartments", "experience": "8 years", "rating": 4.6, "languages": ["Telugu", "Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "kondapur",
+      "city_id": "hyderabad",
+      "name": "Kondapur",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 52, "safety": 70, "internet": 88, "climate": 52, "nightlife": 58, "culture": 58 },
+      "property_types": ["flat", "apartment"],
+      "avg_rent": { "studio": 8500, "1bhk": 14000, "2bhk": 23000, "3bhk": 36000, "villa": 60000 },
+      "avg_buy_price_sqft": 5500,
+      "highlights": ["Affordable tech suburb", "Good bus connectivity", "Grocery & retail shops", "Close to HITECH City"],
+      "vibe": "Affordable IT suburb with great value",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Priyanka Singh", "company": "Kondapur Budget Homes", "phone": "+91 88023 45678", "email": "priyanka@kondapurbudget.in", "specialization": "Budget Apartments", "experience": "5 years", "rating": 4.3, "languages": ["Telugu", "Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "jubilee_hills",
+      "city_id": "hyderabad",
+      "name": "Jubilee Hills",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 34, "safety": 76, "internet": 88, "climate": 52, "nightlife": 74, "culture": 80 },
+      "property_types": ["villa", "flat"],
+      "avg_rent": { "studio": 16000, "1bhk": 27000, "2bhk": 45000, "3bhk": 72000, "villa": 135000 },
+      "avg_buy_price_sqft": 11500,
+      "highlights": ["Film industry celebrities", "Road No. 36 restaurants", "Film Nagar proximity", "Premium schools"],
+      "vibe": "Tollywood glamour meets old-money serenity",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Kiran Kumar", "company": "Jubilee Hills Prestige", "phone": "+91 98480 56789", "email": "kiran.k@jhprestige.in", "specialization": "Luxury Villas", "experience": "12 years", "rating": 4.8, "languages": ["Telugu", "English", "Hindi"] }
+      ]
+    }
+  ],
+  "chennai": [
+    {
+      "id": "anna_nagar",
+      "city_id": "chennai",
+      "name": "Anna Nagar",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 46, "safety": 74, "internet": 82, "climate": 34, "nightlife": 62, "culture": 80 },
+      "property_types": ["flat", "independent", "apartment"],
+      "avg_rent": { "studio": 10000, "1bhk": 18000, "2bhk": 30000, "3bhk": 48000, "villa": 85000 },
+      "avg_buy_price_sqft": 8000,
+      "highlights": ["Well-planned layout", "Express Avenue proximity", "Top hospitals", "Tamil culture hub"],
+      "vibe": "Well-planned family neighbourhood",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Saravanan Iyer", "company": "Anna Nagar Realty", "phone": "+91 94459 12345", "email": "saravanan@annanagarrealty.in", "specialization": "Family Apartments", "experience": "13 years", "rating": 4.7, "languages": ["Tamil", "English"] }
+      ]
+    },
+    {
+      "id": "adyar",
+      "city_id": "chennai",
+      "name": "Adyar",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 44, "safety": 76, "internet": 80, "climate": 36, "nightlife": 54, "culture": 84 },
+      "property_types": ["flat", "villa", "independent"],
+      "avg_rent": { "studio": 11000, "1bhk": 19000, "2bhk": 32000, "3bhk": 52000, "villa": 90000 },
+      "avg_buy_price_sqft": 9000,
+      "highlights": ["Adyar River & Elliot's Beach", "IIT Madras nearby", "Theosophical Society", "Leafy lanes"],
+      "vibe": "Academic, calm and culturally rich",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Lakshmi Narayanan", "company": "Adyar Elite Homes", "phone": "+91 97109 87654", "email": "lakshmi.n@adyarelite.in", "specialization": "Villas & Independent Houses", "experience": "10 years", "rating": 4.7, "languages": ["Tamil", "English", "Telugu"] }
+      ]
+    },
+    {
+      "id": "omr",
+      "city_id": "chennai",
+      "name": "OMR (IT Corridor)",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 50, "safety": 68, "internet": 85, "climate": 34, "nightlife": 55, "culture": 58 },
+      "property_types": ["flat", "apartment"],
+      "avg_rent": { "studio": 9000, "1bhk": 15000, "2bhk": 24000, "3bhk": 38000, "villa": 65000 },
+      "avg_buy_price_sqft": 5800,
+      "highlights": ["Cognizant, Infosys, TCS campuses", "Phoenix MarketCity", "Budget IT housing", "Sea breeze"],
+      "vibe": "Chennai's booming IT suburb",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Karthik Sundaram", "company": "OMR IT Homes", "phone": "+91 99440 45678", "email": "karthik.s@omrithomes.in", "specialization": "IT Professional Apartments", "experience": "7 years", "rating": 4.4, "languages": ["Tamil", "English"] }
+      ]
+    },
+    {
+      "id": "velachery",
+      "city_id": "chennai",
+      "name": "Velachery",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 52, "safety": 72, "internet": 80, "climate": 34, "nightlife": 56, "culture": 65 },
+      "property_types": ["flat", "apartment"],
+      "avg_rent": { "studio": 8500, "1bhk": 14000, "2bhk": 23000, "3bhk": 35000, "villa": 58000 },
+      "avg_buy_price_sqft": 6200,
+      "highlights": ["Phoenix Mall", "Metro station", "Good connectivity", "Pallikaranai wetlands"],
+      "vibe": "Rapidly growing residential hub",
+      "population_density": "Very High",
+      "contacts": [
+        { "name": "Divya Rajan", "company": "Velachery Value Homes", "phone": "+91 88385 23456", "email": "divya.r@velacheryvalue.in", "specialization": "Budget & Mid-range Apartments", "experience": "6 years", "rating": 4.3, "languages": ["Tamil", "English"] }
+      ]
+    }
+  ],
+  "pune": [
+    {
+      "id": "koregaon_park",
+      "city_id": "pune",
+      "name": "Koregaon Park",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 44, "safety": 72, "internet": 84, "climate": 77, "nightlife": 80, "culture": 75 },
+      "property_types": ["flat", "villa", "studio"],
+      "avg_rent": { "studio": 12000, "1bhk": 22000, "2bhk": 38000, "3bhk": 60000, "villa": 110000 },
+      "avg_buy_price_sqft": 9200,
+      "highlights": ["Osho Ashram", "Lane 5 & 7 café scene", "International crowd", "Top restaurants"],
+      "vibe": "Bohemian international village",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Aashish Kulkarni", "company": "KP Premium Properties", "phone": "+91 97674 56789", "email": "aashish.k@kpprop.in", "specialization": "Villas & Luxury Flats", "experience": "11 years", "rating": 4.8, "languages": ["Marathi", "Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "hinjewadi",
+      "city_id": "pune",
+      "name": "Hinjewadi",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 54, "safety": 70, "internet": 85, "climate": 75, "nightlife": 58, "culture": 55 },
+      "property_types": ["flat", "apartment", "villa"],
+      "avg_rent": { "studio": 9000, "1bhk": 15000, "2bhk": 25000, "3bhk": 38000, "villa": 65000 },
+      "avg_buy_price_sqft": 6000,
+      "highlights": ["Rajiv Gandhi IT Park", "Wipro, Infosys campuses", "Upcoming Metro", "Affordable gated communities"],
+      "vibe": "Pune's IT township",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Vaibhav Deshpande", "company": "Hinjewadi IT Homes", "phone": "+91 99210 45678", "email": "vaibhav.d@hinjewadiithomes.in", "specialization": "Tech Professional Housing", "experience": "7 years", "rating": 4.4, "languages": ["Marathi", "Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "baner",
+      "city_id": "pune",
+      "name": "Baner",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 52, "safety": 72, "internet": 83, "climate": 77, "nightlife": 64, "culture": 60 },
+      "property_types": ["flat", "villa", "apartment"],
+      "avg_rent": { "studio": 10000, "1bhk": 17000, "2bhk": 28000, "3bhk": 44000, "villa": 75000 },
+      "avg_buy_price_sqft": 7000,
+      "highlights": ["Sus Road greenery", "Aundh proximity", "Good schools", "Upcoming metro station"],
+      "vibe": "Upscale suburban with work-life balance",
+      "population_density": "Medium-High",
+      "contacts": [
+        { "name": "Smita Joshi", "company": "Baner Homes & Villas", "phone": "+91 96732 78901", "email": "smita.j@banerhomes.in", "specialization": "Family Villas & Flats", "experience": "9 years", "rating": 4.6, "languages": ["Marathi", "Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "aundh",
+      "city_id": "pune",
+      "name": "Aundh",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 50, "safety": 74, "internet": 83, "climate": 77, "nightlife": 68, "culture": 66 },
+      "property_types": ["flat", "independent", "villa"],
+      "avg_rent": { "studio": 11000, "1bhk": 19000, "2bhk": 31000, "3bhk": 50000, "villa": 82000 },
+      "avg_buy_price_sqft": 8000,
+      "highlights": ["Aundh Road dining", "DP Road restaurants", "Close to Pune University", "Well-maintained roads"],
+      "vibe": "Cosmopolitan residential with great food scene",
+      "population_density": "Medium-High",
+      "contacts": [
+        { "name": "Nikhil Bhide", "company": "Aundh Property Experts", "phone": "+91 98225 34567", "email": "nikhil.b@aundhprop.in", "specialization": "Family Apartments", "experience": "8 years", "rating": 4.5, "languages": ["Marathi", "English"] }
+      ]
+    }
+  ],
+  "mysore": [
+    {
+      "id": "vijayanagar_mysore",
+      "city_id": "mysore",
+      "name": "Vijayanagar",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 76, "safety": 82, "internet": 72, "climate": 84, "nightlife": 42, "culture": 86 },
+      "property_types": ["flat", "independent", "villa"],
+      "avg_rent": { "studio": 5000, "1bhk": 8500, "2bhk": 13000, "3bhk": 20000, "villa": 35000 },
+      "avg_buy_price_sqft": 3600,
+      "highlights": ["Well-planned layout", "Close to Mysore Palace", "Quiet residential", "Good schools & temples"],
+      "vibe": "Cultural residential gem near royal glory",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Srinivas Murthy", "company": "Mysore Royal Realty", "phone": "+91 96200 12345", "email": "srinivas.m@mysroyal.in", "specialization": "Independent Houses & Flats", "experience": "14 years", "rating": 4.8, "languages": ["Kannada", "English"] }
+      ]
+    },
+    {
+      "id": "gokulam",
+      "city_id": "mysore",
+      "name": "Gokulam",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 72, "safety": 84, "internet": 70, "climate": 86, "nightlife": 34, "culture": 90 },
+      "property_types": ["flat", "villa", "independent"],
+      "avg_rent": { "studio": 5500, "1bhk": 9000, "2bhk": 14000, "3bhk": 22000, "villa": 40000 },
+      "avg_buy_price_sqft": 3800,
+      "highlights": ["International Yoga capital (KPJAYI ashram)", "Foreign visitors", "Peaceful lanes", "Silk Weaving nearby"],
+      "vibe": "Yoga retreat meets serene neighbourhood",
+      "population_density": "Low-Medium",
+      "contacts": [
+        { "name": "Nagaraja K", "company": "Gokulam Peaceful Homes", "phone": "+91 94482 23456", "email": "nagaraja.k@gokulamhomes.in", "specialization": "Villas & Yoga Retreat Properties", "experience": "10 years", "rating": 4.9, "languages": ["Kannada", "English"] }
+      ]
+    },
+    {
+      "id": "kuvempunagar",
+      "city_id": "mysore",
+      "name": "Kuvempunagar",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 74, "safety": 80, "internet": 70, "climate": 84, "nightlife": 36, "culture": 84 },
+      "property_types": ["flat", "independent"],
+      "avg_rent": { "studio": 4800, "1bhk": 8000, "2bhk": 12000, "3bhk": 18500, "villa": 32000 },
+      "avg_buy_price_sqft": 3400,
+      "highlights": ["Named after Kuvempu (poet)", "Residential quiet", "Close to University of Mysore", "Parks"],
+      "vibe": "Literary and educational serenity",
+      "population_density": "Low-Medium",
+      "contacts": [
+        { "name": "Chandrashekar Urs", "company": "Kuvempu Nagar Properties", "phone": "+91 95358 34567", "email": "chandra.urs@knprops.in", "specialization": "Student & Professional Flats", "experience": "9 years", "rating": 4.5, "languages": ["Kannada", "English"] }
+      ]
+    },
+    {
+      "id": "hebbal_mysore",
+      "city_id": "mysore",
+      "name": "Hebbal (Mysore)",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 78, "safety": 78, "internet": 68, "climate": 83, "nightlife": 28, "culture": 78 },
+      "property_types": ["flat", "independent", "villa"],
+      "avg_rent": { "studio": 4000, "1bhk": 7000, "2bhk": 10500, "3bhk": 16000, "villa": 28000 },
+      "avg_buy_price_sqft": 2900,
+      "highlights": ["IT companies (MUDA Layout)", "Affordable housing", "Highway connectivity to Bangalore", "Growing commercial zone"],
+      "vibe": "Up-and-coming affordable suburb",
+      "population_density": "Low-Medium",
+      "contacts": [
+        { "name": "Rajanna Gowda", "company": "Hebbal Mysore Homes", "phone": "+91 97424 45678", "email": "rajanna@hebbalmysore.in", "specialization": "Affordable Flats", "experience": "6 years", "rating": 4.3, "languages": ["Kannada", "English"] }
+      ]
+    },
+    {
+      "id": "saraswathipuram",
+      "city_id": "mysore",
+      "name": "Saraswathipuram",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 74, "safety": 82, "internet": 70, "climate": 85, "nightlife": 38, "culture": 88 },
+      "property_types": ["flat", "independent", "villa"],
+      "avg_rent": { "studio": 5200, "1bhk": 8800, "2bhk": 13500, "3bhk": 21000, "villa": 38000 },
+      "avg_buy_price_sqft": 3700,
+      "highlights": ["Old Mysore elite neighbourhood", "Heritage bungalows", "Excellent schools", "Chamundi Hills view"],
+      "vibe": "Old-money heritage charm",
+      "population_density": "Low",
+      "contacts": [
+        { "name": "Devraj Iyengar", "company": "Saraswathi Prestige Realty", "phone": "+91 98439 56789", "email": "devraj.i@sarprealty.in", "specialization": "Heritage Bungalows & Premium Homes", "experience": "18 years", "rating": 5.0, "languages": ["Kannada", "English", "Tamil"] }
+      ]
+    }
+  ],
+  "goa": [
+    {
+      "id": "panaji",
+      "city_id": "goa",
+      "name": "Panaji",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 44, "safety": 76, "internet": 72, "climate": 63, "nightlife": 88, "culture": 82 },
+      "property_types": ["flat", "villa", "studio"],
+      "avg_rent": { "studio": 12000, "1bhk": 20000, "2bhk": 32000, "3bhk": 50000, "villa": 90000 },
+      "avg_buy_price_sqft": 10000,
+      "highlights": ["State capital", "Fontainhas Latin Quarter", "Mandovi River", "Church Square"],
+      "vibe": "Portuguese heritage meets coastal chic",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Xavier Rodrigues", "company": "Panaji Heritage Homes", "phone": "+91 98230 12345", "email": "xavier.r@panajihomes.in", "specialization": "Heritage Villas & Flats", "experience": "12 years", "rating": 4.7, "languages": ["Konkani", "English", "Portuguese"] }
+      ]
+    },
+    {
+      "id": "calangute",
+      "city_id": "goa",
+      "name": "Calangute",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 38, "safety": 72, "internet": 68, "climate": 63, "nightlife": 94, "culture": 70 },
+      "property_types": ["villa", "studio", "flat"],
+      "avg_rent": { "studio": 15000, "1bhk": 25000, "2bhk": 42000, "3bhk": 65000, "villa": 120000 },
+      "avg_buy_price_sqft": 12000,
+      "highlights": ["Queen of Beaches", "Baga Beach proximity", "Tourist hub", "Water sports"],
+      "vibe": "Party beach capital of India",
+      "population_density": "High (seasonal)",
+      "contacts": [
+        { "name": "Pradeep Naik", "company": "North Goa Realty", "phone": "+91 96655 23456", "email": "pradeep.n@northgoarealty.in", "specialization": "Beach Villas & Tourist Rentals", "experience": "9 years", "rating": 4.6, "languages": ["Konkani", "Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "margao",
+      "city_id": "goa",
+      "name": "Margao",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 50, "safety": 74, "internet": 70, "climate": 62, "nightlife": 68, "culture": 74 },
+      "property_types": ["flat", "apartment", "independent"],
+      "avg_rent": { "studio": 9000, "1bhk": 15000, "2bhk": 24000, "3bhk": 38000, "villa": 65000 },
+      "avg_buy_price_sqft": 7500,
+      "highlights": ["Goa's commercial capital", "Colva Beach nearby", "Market culture", "Good connectivity"],
+      "vibe": "South Goa's bustling cultural centre",
+      "population_density": "Medium-High",
+      "contacts": [
+        { "name": "Sonia Fernandes", "company": "Margao South Goa Properties", "phone": "+91 98231 34567", "email": "sonia.f@margaoprops.in", "specialization": "Commercial & Residential Flats", "experience": "7 years", "rating": 4.4, "languages": ["Konkani", "Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "anjuna",
+      "city_id": "goa",
+      "name": "Anjuna",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 40, "safety": 70, "internet": 65, "climate": 63, "nightlife": 90, "culture": 70 },
+      "property_types": ["villa", "studio"],
+      "avg_rent": { "studio": 14000, "1bhk": 23000, "2bhk": 38000, "3bhk": 58000, "villa": 110000 },
+      "avg_buy_price_sqft": 11000,
+      "highlights": ["Flea Market (Wednesday)", "Cliff-top views", "Digital nomad hotspot", "Chapora Fort"],
+      "vibe": "Bohemian nomad's paradise",
+      "population_density": "Low-Medium",
+      "contacts": [
+        { "name": "Leo Costa", "company": "Anjuna Bohemian Stays", "phone": "+91 97632 45678", "email": "leo.c@anjunastays.in", "specialization": "Villas & Long-term Lets", "experience": "6 years", "rating": 4.5, "languages": ["Konkani", "English"] }
+      ]
+    }
+  ],
+  "mandya": [
+    {
+      "id": "mandya_town",
+      "city_id": "mandya",
+      "name": "Mandya Town Centre",
+      "locality_type": "semi-urban",
+      "scores": { "cost_of_living": 86, "safety": 83, "internet": 56, "climate": 80, "nightlife": 22, "culture": 64 },
+      "property_types": ["flat", "independent"],
+      "avg_rent": { "studio": 2500, "1bhk": 4500, "2bhk": 7000, "3bhk": 10000, "villa": 18000 },
+      "avg_buy_price_sqft": 1700,
+      "highlights": ["Main market access", "Government offices", "Bus stand connectivity", "Affordable housing"],
+      "vibe": "Small-city warmth and community living",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Manjunath Gowda", "company": "Mandya Home Deals", "phone": "+91 94488 12345", "email": "manju.g@mandyahomes.in", "specialization": "Budget Independent Houses", "experience": "10 years", "rating": 4.5, "languages": ["Kannada", "English"] }
+      ]
+    },
+    {
+      "id": "maddur",
+      "city_id": "mandya",
+      "name": "Maddur",
+      "locality_type": "semi-urban",
+      "scores": { "cost_of_living": 88, "safety": 82, "internet": 52, "climate": 79, "nightlife": 18, "culture": 60 },
+      "property_types": ["independent", "flat"],
+      "avg_rent": { "studio": 2000, "1bhk": 3800, "2bhk": 5800, "3bhk": 8500, "villa": 15000 },
+      "avg_buy_price_sqft": 1400,
+      "highlights": ["Famous for Maddur Vade snack", "NH 75 connectivity", "Railway station", "Kaveri proximity"],
+      "vibe": "Peaceful highway town with homely feel",
+      "population_density": "Low",
+      "contacts": [
+        { "name": "Veena Reddy", "company": "Maddur Property Consultants", "phone": "+91 96868 23456", "email": "veena.r@maddurprops.in", "specialization": "Small Plots & Houses", "experience": "7 years", "rating": 4.3, "languages": ["Kannada", "Telugu"] }
+      ]
+    },
+    {
+      "id": "pandavapura",
+      "city_id": "mandya",
+      "name": "Pandavapura",
+      "locality_type": "semi-urban",
+      "scores": { "cost_of_living": 90, "safety": 84, "internet": 50, "climate": 80, "nightlife": 15, "culture": 65 },
+      "property_types": ["independent", "flat"],
+      "avg_rent": { "studio": 1800, "1bhk": 3200, "2bhk": 5000, "3bhk": 7500, "villa": 13000 },
+      "avg_buy_price_sqft": 1200,
+      "highlights": ["Melukote temple town nearby", "Serene agricultural surroundings", "Kaveri backwaters", "Very affordable"],
+      "vibe": "Peaceful, spiritual and ultra-affordable",
+      "population_density": "Low",
+      "contacts": [
+        { "name": "Shivaram Urs", "company": "Pandavapura Land & Homes", "phone": "+91 91466 34567", "email": "shivaram.u@pvphomes.in", "specialization": "Agricultural Plots & Budget Homes", "experience": "8 years", "rating": 4.4, "languages": ["Kannada"] }
+      ]
+    }
+  ],
+  "tumkur": [
+    {
+      "id": "tumkur_town",
+      "city_id": "tumkur",
+      "name": "Tumkur Town",
+      "locality_type": "semi-urban",
+      "scores": { "cost_of_living": 82, "safety": 80, "internet": 60, "climate": 76, "nightlife": 25, "culture": 60 },
+      "property_types": ["flat", "independent"],
+      "avg_rent": { "studio": 2800, "1bhk": 5000, "2bhk": 7500, "3bhk": 11000, "villa": 20000 },
+      "avg_buy_price_sqft": 2000,
+      "highlights": ["Tumkur University", "Siddaganga Math", "Good NH 4 connectivity", "Growing industrial area"],
+      "vibe": "Educational hub with small-city peace",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Basavaraj Patil", "company": "Tumkur Dream Homes", "phone": "+91 94803 12345", "email": "basavaraj.p@tumkurhomes.in", "specialization": "Independent Houses & Flats", "experience": "9 years", "rating": 4.4, "languages": ["Kannada", "English"] }
+      ]
+    },
+    {
+      "id": "tiptur_road_tumkur",
+      "city_id": "tumkur",
+      "name": "Tiptur Road Area",
+      "locality_type": "semi-urban",
+      "scores": { "cost_of_living": 84, "safety": 80, "internet": 56, "climate": 76, "nightlife": 20, "culture": 55 },
+      "property_types": ["independent", "flat"],
+      "avg_rent": { "studio": 2500, "1bhk": 4500, "2bhk": 6800, "3bhk": 10000, "villa": 18000 },
+      "avg_buy_price_sqft": 1800,
+      "highlights": ["Devarayanadurga Forest nearby", "Coconut plantation belt", "Serene surroundings", "Industrial plots"],
+      "vibe": "Nature-surrounded budget living",
+      "population_density": "Low",
+      "contacts": [
+        { "name": "Girish Naik", "company": "Tumkur Road Properties", "phone": "+91 96868 56789", "email": "girish.n@tumkurroad.in", "specialization": "Plots & Budget Houses", "experience": "6 years", "rating": 4.2, "languages": ["Kannada"] }
+      ]
+    }
+  ],
+  "hubli": [
+    {
+      "id": "vidyanagar_hubli",
+      "city_id": "hubli",
+      "name": "Vidyanagar",
+      "locality_type": "semi-urban",
+      "scores": { "cost_of_living": 79, "safety": 77, "internet": 66, "climate": 69, "nightlife": 40, "culture": 65 },
+      "property_types": ["flat", "independent", "villa"],
+      "avg_rent": { "studio": 3500, "1bhk": 6500, "2bhk": 10000, "3bhk": 15000, "villa": 26000 },
+      "avg_buy_price_sqft": 2600,
+      "highlights": ["KIMS Hospital nearby", "BVB College", "Well-maintained roads", "Educational institutions"],
+      "vibe": "Educational and medical hub locality",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Mallikarjun Patil", "company": "Hubli Premium Homes", "phone": "+91 97418 12345", "email": "malli.p@hublipremiuhomes.in", "specialization": "Premium Flats & Villas", "experience": "11 years", "rating": 4.6, "languages": ["Kannada", "English", "Hindi"] }
+      ]
+    },
+    {
+      "id": "gokul_road",
+      "city_id": "hubli",
+      "name": "Gokul Road",
+      "locality_type": "semi-urban",
+      "scores": { "cost_of_living": 78, "safety": 76, "internet": 65, "climate": 68, "nightlife": 36, "culture": 62 },
+      "property_types": ["flat", "apartment", "independent"],
+      "avg_rent": { "studio": 3200, "1bhk": 6000, "2bhk": 9200, "3bhk": 14000, "villa": 24000 },
+      "avg_buy_price_sqft": 2400,
+      "highlights": ["Commercial market area", "Malls & retail", "Railway station proximity", "Growing residential zone"],
+      "vibe": "Commercial-residential mixed zone",
+      "population_density": "Medium-High",
+      "contacts": [
+        { "name": "Rekha Desai", "company": "Gokul Road Realty", "phone": "+91 98809 23456", "email": "rekha.d@gokulroadrealty.in", "specialization": "Budget Apartments", "experience": "7 years", "rating": 4.3, "languages": ["Kannada", "Marathi", "Hindi"] }
+      ]
+    },
+    {
+      "id": "navanagar_hubli",
+      "city_id": "hubli",
+      "name": "Navanagar",
+      "locality_type": "semi-urban",
+      "scores": { "cost_of_living": 80, "safety": 76, "internet": 64, "climate": 68, "nightlife": 34, "culture": 60 },
+      "property_types": ["flat", "independent"],
+      "avg_rent": { "studio": 3000, "1bhk": 5500, "2bhk": 8500, "3bhk": 13000, "villa": 22000 },
+      "avg_buy_price_sqft": 2200,
+      "highlights": ["Planned residential layout", "Park access", "Affordable housing", "Good schools"],
+      "vibe": "Affordable planned neighbourhood",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Sunil Hiremath", "company": "Navanagar Builders", "phone": "+91 94816 34567", "email": "sunil.h@navabuilders.in", "specialization": "New Construction Flats", "experience": "8 years", "rating": 4.4, "languages": ["Kannada", "Hindi"] }
+      ]
+    }
+  ],
+  "davangere": [
+    {
+      "id": "pj_extension",
+      "city_id": "davangere",
+      "name": "PJ Extension",
+      "locality_type": "semi-urban",
+      "scores": { "cost_of_living": 80, "safety": 78, "internet": 62, "climate": 71, "nightlife": 30, "culture": 62 },
+      "property_types": ["flat", "independent"],
+      "avg_rent": { "studio": 3000, "1bhk": 5500, "2bhk": 8500, "3bhk": 13000, "villa": 22000 },
+      "avg_buy_price_sqft": 2100,
+      "highlights": ["Main city area", "Market access", "Bus stand close", "Educational institutes"],
+      "vibe": "Central city convenience",
+      "population_density": "Medium-High",
+      "contacts": [
+        { "name": "Hanumanthappa G", "company": "Davangere Homes Direct", "phone": "+91 94829 12345", "email": "hanuma.g@dvghomes.in", "specialization": "Independent Houses & Flats", "experience": "10 years", "rating": 4.4, "languages": ["Kannada", "Hindi"] }
+      ]
+    },
+    {
+      "id": "shamanur_road",
+      "city_id": "davangere",
+      "name": "Shamanur Road",
+      "locality_type": "semi-urban",
+      "scores": { "cost_of_living": 82, "safety": 77, "internet": 60, "climate": 70, "nightlife": 26, "culture": 60 },
+      "property_types": ["independent", "flat"],
+      "avg_rent": { "studio": 2800, "1bhk": 5000, "2bhk": 7800, "3bhk": 11500, "villa": 20000 },
+      "avg_buy_price_sqft": 1900,
+      "highlights": ["Highway connectivity", "Cotton Mill area", "Affordable land", "Emerging residential"],
+      "vibe": "Quiet highway corridor living",
+      "population_density": "Low-Medium",
+      "contacts": [
+        { "name": "Laxmi Nayak", "company": "Shamanur Property Consultants", "phone": "+91 96660 23456", "email": "laxmi.n@shamanurprop.in", "specialization": "Plots & Affordable Houses", "experience": "6 years", "rating": 4.2, "languages": ["Kannada"] }
+      ]
+    }
+  ],
+  "kolkata": [
+    {
+      "id": "salt_lake",
+      "city_id": "kolkata",
+      "name": "Salt Lake City (Bidhannagar)",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 60, "safety": 68, "internet": 75, "climate": 46, "nightlife": 62, "culture": 90 },
+      "property_types": ["flat", "independent", "villa"],
+      "avg_rent": { "studio": 7000, "1bhk": 12000, "2bhk": 20000, "3bhk": 32000, "villa": 55000 },
+      "avg_buy_price_sqft": 5000,
+      "highlights": ["Sector V IT hub", "Planned city layout", "Rabindra Sarobar park", "Proximity to airport"],
+      "vibe": "Planned IT city with Bengali cultural richness",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Sudipto Bose", "company": "Salt Lake Realty", "phone": "+91 98310 45678", "email": "sudipto.b@saltlakerealty.in", "specialization": "IT Professional Apartments", "experience": "10 years", "rating": 4.6, "languages": ["Bengali", "English", "Hindi"] }
+      ]
+    },
+    {
+      "id": "new_town",
+      "city_id": "kolkata",
+      "name": "New Town (Rajarhat)",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 58, "safety": 66, "internet": 74, "climate": 46, "nightlife": 55, "culture": 82 },
+      "property_types": ["flat", "apartment", "villa"],
+      "avg_rent": { "studio": 7500, "1bhk": 13000, "2bhk": 21000, "3bhk": 34000, "villa": 58000 },
+      "avg_buy_price_sqft": 5200,
+      "highlights": ["Eco Park", "DLF IT Zone", "Modern infrastructure", "Direct airport access"],
+      "vibe": "Modern planned township with nature parks",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Ananya Ghosh", "company": "New Town Premium Homes", "phone": "+91 97481 56789", "email": "ananya.g@nttownhomes.in", "specialization": "New Construction Flats", "experience": "7 years", "rating": 4.5, "languages": ["Bengali", "English"] }
+      ]
+    },
+    {
+      "id": "ballygunge",
+      "city_id": "kolkata",
+      "name": "Ballygunge",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 55, "safety": 66, "internet": 72, "climate": 46, "nightlife": 68, "culture": 94 },
+      "property_types": ["flat", "independent"],
+      "avg_rent": { "studio": 8000, "1bhk": 14000, "2bhk": 23000, "3bhk": 36000, "villa": 62000 },
+      "avg_buy_price_sqft": 5800,
+      "highlights": ["Presidency & Jadavpur University area", "Park Street culture", "Bijoya Sammilani celebrations", "South Kolkata heart"],
+      "vibe": "Old Kolkata intellectualism with cultural depth",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Debashis Chatterjee", "company": "Ballygunge Classic Properties", "phone": "+91 98309 67890", "email": "debashis.c@bgclassic.in", "specialization": "Heritage Flats & Independent Houses", "experience": "16 years", "rating": 4.8, "languages": ["Bengali", "English"] }
+      ]
+    }
+  ],
+  "ahmedabad": [
+    {
+      "id": "sg_highway",
+      "city_id": "ahmedabad",
+      "name": "SG Highway (Satellite)",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 62, "safety": 72, "internet": 78, "climate": 40, "nightlife": 50, "culture": 68 },
+      "property_types": ["flat", "apartment", "villa"],
+      "avg_rent": { "studio": 6000, "1bhk": 10000, "2bhk": 16000, "3bhk": 26000, "villa": 48000 },
+      "avg_buy_price_sqft": 4500,
+      "highlights": ["GIFT City proximity", "Corporate offices", "Alpha One Mall", "Good infrastructure"],
+      "vibe": "Modern Gujarat commercial corridor",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Nirav Patel", "company": "SG Highway Realty", "phone": "+91 98253 12345", "email": "nirav.p@sghrealty.in", "specialization": "Commercial & Residential Flats", "experience": "11 years", "rating": 4.6, "languages": ["Gujarati", "Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "prahlad_nagar",
+      "city_id": "ahmedabad",
+      "name": "Prahlad Nagar",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 60, "safety": 72, "internet": 76, "climate": 40, "nightlife": 48, "culture": 66 },
+      "property_types": ["flat", "apartment"],
+      "avg_rent": { "studio": 7000, "1bhk": 11000, "2bhk": 18000, "3bhk": 28000, "villa": 52000 },
+      "avg_buy_price_sqft": 5000,
+      "highlights": ["Applewoods Township", "Top-tier schools", "Corporate neighbourhood", "CG Road proximity"],
+      "vibe": "Upscale family residential zone",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Hetal Shah", "company": "Prahlad Nagar Properties", "phone": "+91 97263 23456", "email": "hetal.s@pnprops.in", "specialization": "Family Apartments", "experience": "9 years", "rating": 4.5, "languages": ["Gujarati", "English"] }
+      ]
+    },
+    {
+      "id": "navrangpura",
+      "city_id": "ahmedabad",
+      "name": "Navrangpura",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 64, "safety": 72, "internet": 76, "climate": 40, "nightlife": 46, "culture": 70 },
+      "property_types": ["flat", "independent"],
+      "avg_rent": { "studio": 5500, "1bhk": 9000, "2bhk": 14000, "3bhk": 22000, "villa": 42000 },
+      "avg_buy_price_sqft": 4200,
+      "highlights": ["Gujarat University nearby", "CG Road shopping", "Government offices", "Cultural events"],
+      "vibe": "Central Ahmedabad's educated heartland",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Chintan Mehta", "company": "Navrangpura Living", "phone": "+91 94085 34567", "email": "chintan.m@nrliving.in", "specialization": "Student & Professional Housing", "experience": "8 years", "rating": 4.4, "languages": ["Gujarati", "Hindi", "English"] }
+      ]
+    }
+  ],
+  "jaipur": [
+    {
+      "id": "vaishali_nagar",
+      "city_id": "jaipur",
+      "name": "Vaishali Nagar",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 68, "safety": 70, "internet": 72, "climate": 44, "nightlife": 56, "culture": 86 },
+      "property_types": ["flat", "villa", "independent"],
+      "avg_rent": { "studio": 5000, "1bhk": 9000, "2bhk": 14000, "3bhk": 22000, "villa": 42000 },
+      "avg_buy_price_sqft": 4000,
+      "highlights": ["C-Scheme proximity", "Good schools & hospitals", "Residential calm", "Pink City character"],
+      "vibe": "Premium Jaipur residential with royal character",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Mohit Singhvi", "company": "Jaipur Royal Realty", "phone": "+91 94140 45678", "email": "mohit.s@jaipur-royalrealty.in", "specialization": "Villas & Premium Flats", "experience": "12 years", "rating": 4.7, "languages": ["Hindi", "English", "Rajasthani"] }
+      ]
+    },
+    {
+      "id": "malviya_nagar_jaipur",
+      "city_id": "jaipur",
+      "name": "Malviya Nagar",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 70, "safety": 68, "internet": 70, "climate": 44, "nightlife": 54, "culture": 84 },
+      "property_types": ["flat", "independent", "villa"],
+      "avg_rent": { "studio": 4800, "1bhk": 8500, "2bhk": 13000, "3bhk": 20000, "villa": 38000 },
+      "avg_buy_price_sqft": 3800,
+      "highlights": ["Commercial markets", "IT companies", "Well-connected", "Good food options"],
+      "vibe": "Balanced commercial-residential neighbourhood",
+      "population_density": "Medium-High",
+      "contacts": [
+        { "name": "Pooja Sharma", "company": "Malviya Nagar Homes", "phone": "+91 98290 56789", "email": "pooja.s@malviyanagarhomes.in", "specialization": "Mid-range Family Flats", "experience": "8 years", "rating": 4.4, "languages": ["Hindi", "English"] }
+      ]
+    }
+  ],
+  "kochi": [
+    {
+      "id": "marine_drive_kochi",
+      "city_id": "kochi",
+      "name": "Marine Drive",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 52, "safety": 80, "internet": 80, "climate": 57, "nightlife": 66, "culture": 84 },
+      "property_types": ["flat", "apartment"],
+      "avg_rent": { "studio": 8000, "1bhk": 14000, "2bhk": 23000, "3bhk": 36000, "villa": 65000 },
+      "avg_buy_price_sqft": 6500,
+      "highlights": ["Backwater views", "Promenade walks", "Metro station", "Shopping Mall proximity"],
+      "vibe": "Scenic backwater elegance",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Thomas Varghese", "company": "Kochi Waterfront Realty", "phone": "+91 94479 12345", "email": "thomas.v@kochiwaterfront.in", "specialization": "Sea-view Apartments", "experience": "13 years", "rating": 4.8, "languages": ["Malayalam", "English"] }
+      ]
+    },
+    {
+      "id": "kakkanad",
+      "city_id": "kochi",
+      "name": "Kakkanad (InfoPark)",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 56, "safety": 76, "internet": 82, "climate": 57, "nightlife": 56, "culture": 72 },
+      "property_types": ["flat", "apartment"],
+      "avg_rent": { "studio": 7000, "1bhk": 12000, "2bhk": 19000, "3bhk": 30000, "villa": 52000 },
+      "avg_buy_price_sqft": 5200,
+      "highlights": ["InfoPark IT hub", "Wipro, TCS offices", "Smart City Kochi", "Good connectivity"],
+      "vibe": "Kerala's IT corridor",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Arun Krishnan", "company": "InfoPark Area Homes", "phone": "+91 99622 23456", "email": "arun.k@infoparkareahomes.in", "specialization": "IT Professional Apartments", "experience": "7 years", "rating": 4.5, "languages": ["Malayalam", "English"] }
+      ]
+    },
+    {
+      "id": "edapally",
+      "city_id": "kochi",
+      "name": "Edapally",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 58, "safety": 78, "internet": 78, "climate": 57, "nightlife": 60, "culture": 76 },
+      "property_types": ["flat", "apartment", "villa"],
+      "avg_rent": { "studio": 6500, "1bhk": 11000, "2bhk": 17000, "3bhk": 27000, "villa": 48000 },
+      "avg_buy_price_sqft": 4800,
+      "highlights": ["Lulu Mall (Asia's largest)", "Metro junction", "National Highway access", "Commercial hub"],
+      "vibe": "Kochi's central commercial gateway",
+      "population_density": "Very High",
+      "contacts": [
+        { "name": "Renjith Pillai", "company": "Edapally Hub Properties", "phone": "+91 97448 34567", "email": "renjith.p@edapallyprops.in", "specialization": "Commercial & Residential Flats", "experience": "9 years", "rating": 4.5, "languages": ["Malayalam", "English", "Tamil"] }
+      ]
+    }
+  ],
+  "chandigarh": [
+    {
+      "id": "sector_17",
+      "city_id": "chandigarh",
+      "name": "Sector 17",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 58, "safety": 84, "internet": 80, "climate": 67, "nightlife": 64, "culture": 70 },
+      "property_types": ["flat", "apartment"],
+      "avg_rent": { "studio": 7000, "1bhk": 13000, "2bhk": 21000, "3bhk": 33000, "villa": 60000 },
+      "avg_buy_price_sqft": 5500,
+      "highlights": ["Central Chandigarh", "ISBT nearby", "Commercial plaza", "Elante Mall proximity"],
+      "vibe": "The beating heart of Le Corbusier's city",
+      "population_density": "Medium-High",
+      "contacts": [
+        { "name": "Gurpreet Singh", "company": "Chandigarh City Homes", "phone": "+91 98153 45678", "email": "gurpreet.s@chdityhomes.in", "specialization": "Central Sector Apartments", "experience": "11 years", "rating": 4.7, "languages": ["Punjabi", "Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "mohali_it_city",
+      "city_id": "chandigarh",
+      "name": "Mohali IT City",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 62, "safety": 80, "internet": 80, "climate": 65, "nightlife": 58, "culture": 64 },
+      "property_types": ["flat", "villa", "apartment"],
+      "avg_rent": { "studio": 6500, "1bhk": 11500, "2bhk": 18500, "3bhk": 29000, "villa": 55000 },
+      "avg_buy_price_sqft": 4800,
+      "highlights": ["ISBT Mohali", "IT companies", "Chandigarh Airport nearby", "New housing sectors"],
+      "vibe": "Planned tech suburb of Chandigarh",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Navdeep Bhatia", "company": "Mohali Prime Properties", "phone": "+91 96531 56789", "email": "navdeep.b@mohaliprime.in", "specialization": "New Construction Villas & Flats", "experience": "8 years", "rating": 4.5, "languages": ["Punjabi", "Hindi", "English"] }
+      ]
+    }
+  ],
+  "indore": [
+    {
+      "id": "vijay_nagar",
+      "city_id": "indore",
+      "name": "Vijay Nagar",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 72, "safety": 74, "internet": 74, "climate": 57, "nightlife": 56, "culture": 66 },
+      "property_types": ["flat", "apartment", "independent"],
+      "avg_rent": { "studio": 4500, "1bhk": 8000, "2bhk": 13000, "3bhk": 20000, "villa": 38000 },
+      "avg_buy_price_sqft": 3200,
+      "highlights": ["C21 Mall", "Restaurant hub", "Good connectivity", "Well-planned layout"],
+      "vibe": "Indore's most popular upmarket locality",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Ashish Tiwari", "company": "Vijay Nagar Homes", "phone": "+91 99933 67890", "email": "ashish.t@vnhomes.in", "specialization": "Family Apartments & Villas", "experience": "10 years", "rating": 4.7, "languages": ["Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "super_corridor",
+      "city_id": "indore",
+      "name": "Super Corridor",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 74, "safety": 72, "internet": 75, "climate": 57, "nightlife": 50, "culture": 62 },
+      "property_types": ["flat", "villa"],
+      "avg_rent": { "studio": 5000, "1bhk": 9000, "2bhk": 15000, "3bhk": 24000, "villa": 45000 },
+      "avg_buy_price_sqft": 3500,
+      "highlights": ["IIT Indore nearby", "RUSA Infosys", "Smart City zone", "New development"],
+      "vibe": "Future-ready IT township of MP",
+      "population_density": "Low-Medium",
+      "contacts": [
+        { "name": "Preethi Malviya", "company": "Super Corridor Realty", "phone": "+91 97133 78901", "email": "preethi.m@sccrealty.in", "specialization": "New IT Residential Projects", "experience": "6 years", "rating": 4.4, "languages": ["Hindi", "English"] }
+      ]
+    }
+  ],
+  "surat": [
+    {
+      "id": "adajan",
+      "city_id": "surat",
+      "name": "Adajan",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 70, "safety": 74, "internet": 74, "climate": 42, "nightlife": 44, "culture": 60 },
+      "property_types": ["flat", "apartment", "villa"],
+      "avg_rent": { "studio": 4500, "1bhk": 8500, "2bhk": 14000, "3bhk": 22000, "villa": 42000 },
+      "avg_buy_price_sqft": 3500,
+      "highlights": ["VR Mall", "Diamond Park proximity", "Dumas Beach nearby", "Good schools"],
+      "vibe": "Surat's most happening residential hub",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Alpesh Patel", "company": "Adajan Dream Homes", "phone": "+91 98252 89012", "email": "alpesh.p@adajandream.in", "specialization": "Family Apartments", "experience": "10 years", "rating": 4.6, "languages": ["Gujarati", "Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "vesu",
+      "city_id": "surat",
+      "name": "Vesu",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 68, "safety": 74, "internet": 72, "climate": 42, "nightlife": 42, "culture": 58 },
+      "property_types": ["flat", "villa", "apartment"],
+      "avg_rent": { "studio": 4000, "1bhk": 7500, "2bhk": 12500, "3bhk": 19000, "villa": 38000 },
+      "avg_buy_price_sqft": 3200,
+      "highlights": ["Upcoming commercial hub", "Surat's Silicon Valley aspirations", "Good connectivity", "New residential projects"],
+      "vibe": "Up-and-coming residential destination",
+      "population_density": "Medium",
+      "contacts": [
+        { "name": "Devang Shah", "company": "Vesu Properties", "phone": "+91 96246 90123", "email": "devang.s@vesuprops.in", "specialization": "New Construction Flats", "experience": "7 years", "rating": 4.4, "languages": ["Gujarati", "Hindi"] }
+      ]
+    }
+  ],
+  "lucknow": [
+    {
+      "id": "gomti_nagar",
+      "city_id": "lucknow",
+      "name": "Gomti Nagar",
+      "locality_type": "suburban",
+      "scores": { "cost_of_living": 70, "safety": 68, "internet": 70, "climate": 46, "nightlife": 58, "culture": 80 },
+      "property_types": ["flat", "apartment", "villa"],
+      "avg_rent": { "studio": 5000, "1bhk": 9000, "2bhk": 14500, "3bhk": 22000, "villa": 42000 },
+      "avg_buy_price_sqft": 3200,
+      "highlights": ["Sahara Mall", "Corporate offices", "Good connectivity", "Top educational institutes"],
+      "vibe": "Lucknow's most modern residential belt",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Rajendra Srivastava", "company": "Gomti Nagar Realty", "phone": "+91 98390 12345", "email": "rajendra.s@gomnagar.in", "specialization": "Family Apartments", "experience": "11 years", "rating": 4.6, "languages": ["Hindi", "English"] }
+      ]
+    },
+    {
+      "id": "hazratganj",
+      "city_id": "lucknow",
+      "name": "Hazratganj",
+      "locality_type": "metropolitan",
+      "scores": { "cost_of_living": 68, "safety": 65, "internet": 70, "climate": 46, "nightlife": 60, "culture": 86 },
+      "property_types": ["flat", "independent"],
+      "avg_rent": { "studio": 5500, "1bhk": 10000, "2bhk": 16000, "3bhk": 25000, "villa": 48000 },
+      "avg_buy_price_sqft": 3600,
+      "highlights": ["Heart of Lucknow", "Cultural epicentre", "Raj Bhawan & High Court nearby", "Nawabi dining"],
+      "vibe": "The royal nerve centre of the City of Nawabs",
+      "population_density": "High",
+      "contacts": [
+        { "name": "Abhilasha Pandey", "company": "Hazratganj Heritage Homes", "phone": "+91 97183 23456", "email": "abhilasha.p@hzghomes.in", "specialization": "Central Lucknow Apartments", "experience": "9 years", "rating": 4.5, "languages": ["Hindi", "English", "Urdu"] }
+      ]
+    }
+  ]
+}

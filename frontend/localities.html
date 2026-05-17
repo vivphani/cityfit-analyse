@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Locality Recommendations — CityFit Analyse</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <script src="nav.js"></script>
+  <script>renderNav('find');</script>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Analysing Localities…</div>
+    <div style="display:flex;flex-direction:column;gap:6px;text-align:center">
+      <div class="loading-step" style="animation-delay:0.3s">🏘️ Loading locality feature matrix</div>
+      <div class="loading-step" style="animation-delay:0.9s">🤖 Running K-Means on neighbourhoods</div>
+      <div class="loading-step" style="animation-delay:1.5s">🎯 Matching your lifestyle to clusters</div>
+      <div class="loading-step" style="animation-delay:2.0s">📋 Ranking best localities for you</div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal-overlay" id="contact-modal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h3 id="modal-locality-name">Property Managers</h3>
+      <p class="modal-sub" id="modal-locality-sub">Connect with verified local agents</p>
+      <div id="modal-contacts"></div>
+      <div style="margin-top:1rem;padding:0.8rem;background:var(--ivory-dark);border-radius:var(--radius-sm);font-size:0.78rem;color:var(--text-muted)">
+        ⚠️ Contact details are for demonstration purposes only.
+      </div>
+    </div>
+  </div>
+
+  <!-- City Selector Bar -->
+  <div class="city-selector-bar" id="city-selector-bar">
+    <span style="font-size:0.85rem;font-weight:600;color:var(--text-secondary)">Also explore:</span>
+  </div>
+
+  <!-- Main Content -->
+  <div class="results-page">
+    <div class="container">
+
+      <div class="results-header" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem">
+        <div>
+          <div id="breadcrumb" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.3rem">
+            <a href="cities.html">← Back to Cities</a>
+          </div>
+          <h2 id="page-title">🏘️ Top Localities</h2>
+          <p id="page-sub" style="color:var(--text-secondary);font-size:0.9rem">Ranked by K-Means cluster match + weighted similarity</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="cities.html" class="btn btn-outline btn-sm">← Cities</a>
+          <a href="preferences.html" class="btn btn-outline btn-sm">✏️ Change Preferences</a>
+        </div>
+      </div>
+
+      <div id="locality-grid" class="locality-grid"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">🏘️</div>
+        <h3>No localities found</h3>
+        <p>Please select a city from the results page first.</p>
+        <a href="cities.html" class="btn btn-primary mt-2">Go to City Results</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div><span class="footer-brand">🏙️ CityFit Analyse</span> — ML & Web Technology Project</div>
+  </footer>
+
+  <script>
+    const SCORE_LABELS = {
+      cost_of_living: 'Affordability', safety: 'Safety', internet: 'Internet',
+      climate: 'Climate', nightlife: 'Nightlife', culture: 'Culture'
+    };
+
+    const cityData   = JSON.parse(sessionStorage.getItem('cityfit_selected_city') || 'null');
+    const prefs      = JSON.parse(sessionStorage.getItem('cityfit_prefs') || 'null');
+
+    if (!cityData) {
+      showLoading(false);
+      document.getElementById('empty-state').classList.remove('hidden');
+    } else {
+      document.getElementById('page-title').textContent = '🏘️ Top Localities in ' + cityData.name;
+      document.getElementById('breadcrumb').innerHTML =
+        `<a href="cities.html">← Back to Cities</a> &nbsp;›&nbsp; <strong>${cityData.name}</strong>`;
+      showLoading(true);
+      setTimeout(loadLocalities, 2200);
+      loadOtherCities();
+    }
+
+    async function loadLocalities() {
+      try {
+        const payload = {
+          city_id: cityData.id,
+          budget_max: prefs ? prefs.budget_max : 100000,
+          property_type: prefs ? prefs.property_type : 'flat',
+          locality_type: prefs ? prefs.locality_type : 'metropolitan',
+          cost_sensitivity: prefs ? prefs.cost_sensitivity : 5,
+          safety_priority: prefs ? prefs.safety_priority : 5,
+          internet_need: prefs ? prefs.internet_need : 5,
+          nightlife_desire: prefs ? prefs.nightlife_desire : 5,
+          culture_preference: prefs ? prefs.culture_preference : 5,
+        };
+        const data = await apiFetch('/recommend/localities', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        showLoading(false);
+        renderLocalities(data.recommended_localities);
+      } catch (e) {
+        showLoading(false);
+        showToast('Could not load localities. Is the backend running?', 'error');
+        document.getElementById('empty-state').classList.remove('hidden');
+      }
+    }
+
+    async function loadOtherCities() {
+      try {
+        const cities = await apiFetch('/cities');
+        const bar = document.getElementById('city-selector-bar');
+        cities.slice(0, 8).forEach(c => {
+          if (c.id === cityData.id) return;
+          const pill = document.createElement('button');
+          pill.className = 'city-pill';
+          pill.textContent = c.image_emoji + ' ' + c.name;
+          pill.onclick = () => switchCity(c.id, c.name);
+          bar.appendChild(pill);
+        });
+      } catch {}
+    }
+
+    function switchCity(id, name) {
+      sessionStorage.setItem('cityfit_selected_city', JSON.stringify({ id, name }));
+      window.location.reload();
+    }
+
+    function renderLocalities(localities) {
+      const grid = document.getElementById('locality-grid');
+      if (!localities || localities.length === 0) {
+        document.getElementById('empty-state').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('page-sub').textContent =
+        localities.length + ' localities ranked by K-Means cluster match + weighted similarity';
+
+      grid.innerHTML = localities.map((loc, idx) => buildLocalityCard(loc, idx)).join('');
+      localities.forEach((loc, idx) => renderMiniRadar('mini-radar-' + idx, loc));
+    }
+
+    function buildLocalityCard(loc, idx) {
+      const rank = ['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣'][idx] || `#${idx+1}`;
+
+      const propTags = (loc.property_types || []).map(p =>
+        `<span class="prop-tag">${p}</span>`
+      ).join('');
+
+      const highlights = (loc.highlights || []).slice(0, 4).map(h =>
+        `<li>${h}</li>`
+      ).join('');
+
+      const scoreBars = Object.entries(SCORE_LABELS).map(([key, label]) => {
+        const val = (loc.scores || {})[key] || 0;
+        const cls = scoreClass(val);
+        return `<div class="score-bar-row">
+          <div class="score-bar-label" style="width:80px">${label}</div>
+          <div class="score-bar-track"><div class="score-bar-fill ${cls}" style="width:${val}%"></div></div>
+          <div class="score-bar-val">${val}</div>
+        </div>`;
+      }).join('');
+
+      return `
+        <div class="locality-card">
+          <div class="locality-header">
+            <div>
+              <h3>${rank} ${loc.name}</h3>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">${loc.population_density || ''} density</div>
+            </div>
+            <span class="locality-type-badge">${loc.locality_type || ''}</span>
+          </div>
+
+          <div class="locality-body">
+            <div class="locality-vibe">"${loc.vibe}"</div>
+
+            <div style="margin-bottom:0.9rem">
+              <canvas id="mini-radar-${idx}" width="160" height="160" style="display:block;margin:0 auto 0.6rem"></canvas>
+            </div>
+
+            <div class="score-bars" style="margin-bottom:0.9rem">${scoreBars}</div>
+
+            <div class="prop-types">${propTags}</div>
+
+            <ul class="highlights">${highlights}</ul>
+          </div>
+
+          <div class="locality-footer">
+            <div>
+              <div class="locality-match">${loc.match_score}% match</div>
+              <div class="rent-info">1BHK: <strong>${formatINR((loc.avg_rent || {})['1bhk'])}/mo</strong></div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick='openContacts(${JSON.stringify(loc.contacts || [])}, "${loc.name}")'>
+              📞 Contact Agents
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function renderMiniRadar(id, loc) {
+      const ctx = document.getElementById(id);
+      if (!ctx) return;
+      const s = loc.scores || {};
+      new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: ['Cost', 'Safety', 'Net', 'Climate', 'Night', 'Culture'],
+          datasets: [{
+            data: [s.cost_of_living, s.safety, s.internet, s.climate, s.nightlife, s.culture],
+            borderColor: '#2D7A3A',
+            backgroundColor: 'rgba(45,122,58,0.12)',
+            borderWidth: 2,
+            pointBackgroundColor: '#2D7A3A',
+            pointRadius: 3,
+          }]
+        },
+        options: {
+          responsive: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            r: {
+              min: 0, max: 100,
+              ticks: { display: false },
+              grid: { color: 'rgba(0,0,0,0.06)' },
+              angleLines: { color: 'rgba(0,0,0,0.06)' },
+              pointLabels: { font: { size: 9 }, color: '#7B4F2E' }
+            }
+          }
+        }
+      });
+    }
+
+    function openContacts(contacts, localityName) {
+      document.getElementById('modal-locality-name').textContent = '📞 ' + localityName + ' — Property Agents';
+      document.getElementById('modal-locality-sub').textContent =
+        contacts.length + ' verified agent' + (contacts.length !== 1 ? 's' : '') + ' available';
+
+      const html = contacts.map(c => `
+        <div class="contact-card">
+          <h4>${c.name}</h4>
+          <div class="contact-company">🏢 ${c.company}</div>
+          <div class="contact-detail">📞 <a href="tel:${c.phone}">${c.phone}</a></div>
+          <div class="contact-detail">✉️ <a href="mailto:${c.email}">${c.email}</a></div>
+          <div class="contact-detail">⏱️ ${c.experience} experience &nbsp;·&nbsp; 🗣️ ${(c.languages || []).join(', ')}</div>
+          <div class="contact-rating"><span class="rating-stars">${starRating(c.rating)}</span> ${c.rating}/5</div>
+          <div class="contact-spec">${c.specialization}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('modal-contacts').innerHTML = html || '<p style="color:var(--text-muted)">No contacts available for this locality.</p>';
+      document.getElementById('contact-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('contact-modal').classList.remove('open');
+    }
+
+    // Close modal on overlay click
+    document.getElementById('contact-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+  </script>
+</body>
+</html>

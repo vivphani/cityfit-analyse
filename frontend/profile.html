@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — CityFit Analyse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <script src="nav.js"></script>
+  <script>renderNav('profile');</script>
+
+  <div class="profile-page">
+    <div class="container" style="max-width:860px">
+
+      <!-- Not logged in state -->
+      <div id="not-logged-in" class="hidden">
+        <div class="empty-state" style="padding:4rem 1rem">
+          <div class="empty-icon">🔐</div>
+          <h3>You're not logged in</h3>
+          <p>Create an account to save your city searches and preference profiles.</p>
+          <div style="display:flex;gap:10px;justify-content:center;margin-top:1.5rem;flex-wrap:wrap">
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <a href="signup.html" class="btn btn-outline">Sign Up Free</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logged in state -->
+      <div id="profile-content" class="hidden">
+
+        <!-- Profile Header -->
+        <div class="profile-header">
+          <div class="profile-avatar-lg" id="avatar-letter">R</div>
+          <div class="profile-info">
+            <h2 id="profile-name">Loading…</h2>
+            <p id="profile-email"></p>
+            <p id="profile-username" style="margin-top:4px;font-size:0.82rem;opacity:0.6"></p>
+          </div>
+          <div style="margin-left:auto">
+            <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid-3" style="margin-bottom:2rem">
+          <a href="preferences.html" class="card" style="text-align:center;text-decoration:none;color:inherit">
+            <span class="feature-icon" style="font-size:1.8rem">🏠</span>
+            <h3 style="font-size:0.95rem">New Search</h3>
+            <p style="font-size:0.82rem">Find your next city match</p>
+          </a>
+          <a href="cities.html" class="card" style="text-align:center;text-decoration:none;color:inherit">
+            <span class="feature-icon" style="font-size:1.8rem">🏆</span>
+            <h3 style="font-size:0.95rem">Last Results</h3>
+            <p style="font-size:0.82rem">View your last city recommendations</p>
+          </a>
+          <a href="localities.html" class="card" style="text-align:center;text-decoration:none;color:inherit">
+            <span class="feature-icon" style="font-size:1.8rem">🏘️</span>
+            <h3 style="font-size:0.95rem">Localities</h3>
+            <p style="font-size:0.82rem">Explore your selected city's neighbourhoods</p>
+          </a>
+        </div>
+
+        <!-- Saved Profiles -->
+        <div class="profile-section">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+            <h3 class="profile-section-title" style="margin-bottom:0">💾 Saved Search Profiles</h3>
+            <a href="preferences.html" class="btn btn-outline btn-sm">+ New Search</a>
+          </div>
+          <div id="saved-profiles-list">
+            <div class="empty-state" style="padding:2rem">
+              <div class="empty-icon" style="font-size:2rem">📭</div>
+              <h3>No saved profiles yet</h3>
+              <p>Run a city search to automatically save your preferences here.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preference Summary (last search) -->
+        <div id="last-pref-section" class="hidden">
+          <h3 class="profile-section-title">⚙️ Last Search Preferences</h3>
+          <div class="card" id="last-pref-card"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div><span class="footer-brand">🏙️ CityFit Analyse</span> — ML & Web Technology Project</div>
+  </footer>
+
+  <script>
+    const user = getUser();
+
+    if (!user) {
+      document.getElementById('not-logged-in').classList.remove('hidden');
+    } else {
+      document.getElementById('profile-content').classList.remove('hidden');
+
+      const initial = (user.full_name || user.username || 'U')[0].toUpperCase();
+      document.getElementById('avatar-letter').textContent = initial;
+      document.getElementById('profile-name').textContent = user.full_name || user.username;
+      document.getElementById('profile-email').textContent = user.email || '';
+      document.getElementById('profile-username').textContent = '@' + user.username;
+
+      loadSavedProfiles();
+      showLastPrefs();
+    }
+
+    async function loadSavedProfiles() {
+      try {
+        const profiles = await apiFetch('/profiles/' + user.username);
+        renderSavedProfiles(profiles);
+      } catch {
+        // silently fail
+      }
+    }
+
+    function renderSavedProfiles(profiles) {
+      const container = document.getElementById('saved-profiles-list');
+      if (!profiles || profiles.length === 0) return;
+
+      const PREF_LABELS = {
+        cost_sensitivity: '💰 Cost', safety_priority: '🛡️ Safety',
+        internet_need: '🌐 Internet', climate_preference: '🌤️ Climate',
+        nightlife_desire: '🎉 Nightlife', culture_preference: '🏛️ Culture',
+        job_market_need: '💼 Jobs', healthcare_need: '🏥 Health'
+      };
+
+      container.innerHTML = [...profiles].reverse().map((p, idx) => {
+        const date = new Date(p.created_at || Date.now()).toLocaleDateString('en-IN', {
+          day: 'numeric', month: 'short', year: 'numeric'
+        });
+        const topPref = Object.entries(PREF_LABELS)
+          .map(([k, l]) => ({ k, l, v: p[k] || 0 }))
+          .sort((a, b) => b.v - a.v)
+          .slice(0, 3)
+          .map(x => x.l)
+          .join(' · ');
+
+        return `
+          <div class="saved-profile-card">
+            <div>
+              <h4>${p.profile_name || 'Search #' + (profiles.length - idx)}</h4>
+              <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:3px">
+                📍 ${p.locality_type} · 🏠 ${p.property_type} · ${p.purpose === 'buy' ? '🔑 Buy' : '🏠 Rent'}
+              </div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px">Top priorities: ${topPref}</div>
+              ${p.recommended_city ? `<div style="font-size:0.78rem;color:var(--green);margin-top:2px;font-weight:600">🏆 Recommended: ${p.recommended_city}</div>` : ''}
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div class="profile-date">${date}</div>
+              <div style="margin-top:6px;font-size:0.82rem;font-weight:600;color:var(--saffron-dark)">
+                Budget: ${formatINR(p.budget_min)}–${formatINR(p.budget_max)}
+              </div>
+              <button class="btn btn-outline btn-sm" style="margin-top:6px"
+                onclick='reloadSearch(${JSON.stringify({
+                  budget_min: p.budget_min,
+                  budget_max: p.budget_max,
+                  purpose: p.purpose,
+                  property_type: p.property_type,
+                  locality_type: p.locality_type,
+                  family_status: p.family_status,
+                  cost_sensitivity: p.cost_sensitivity,
+                  safety_priority: p.safety_priority,
+                  internet_need: p.internet_need,
+                  climate_preference: p.climate_preference,
+                  nightlife_desire: p.nightlife_desire,
+                  culture_preference: p.culture_preference,
+                  job_market_need: p.job_market_need,
+                  healthcare_need: p.healthcare_need,
+                })})'>
+                🔁 Re-run
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function reloadSearch(prefs) {
+      sessionStorage.setItem('cityfit_prefs', JSON.stringify(prefs));
+      showToast('Preferences loaded! Running search…', 'success');
+      setTimeout(() => window.location.href = 'cities.html', 700);
+    }
+
+    function showLastPrefs() {
+      const prefs = JSON.parse(sessionStorage.getItem('cityfit_prefs') || 'null');
+      if (!prefs) return;
+
+      const PREF_LABELS = {
+        cost_sensitivity: '💰 Affordability', safety_priority: '🛡️ Safety',
+        internet_need: '🌐 Internet', climate_preference: '🌤️ Climate',
+        nightlife_desire: '🎉 Nightlife', culture_preference: '🏛️ Culture',
+        job_market_need: '💼 Job Market', healthcare_need: '🏥 Healthcare'
+      };
+
+      const sliders = Object.entries(PREF_LABELS).map(([k, l]) => {
+        const v = prefs[k] || 5;
+        const pct = (v / 10) * 100;
+        return `
+          <div class="score-bar-row" style="margin-bottom:8px">
+            <div class="score-bar-label" style="width:130px;font-size:0.82rem">${l}</div>
+            <div class="score-bar-track" style="flex:1">
+              <div class="score-bar-fill ${v >= 7 ? 'high' : v >= 4 ? 'mid' : 'low'}" style="width:${pct}%"></div>
+            </div>
+            <div class="score-bar-val" style="width:28px">${v}/10</div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('last-pref-section').classList.remove('hidden');
+      document.getElementById('last-pref-card').innerHTML = `
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1rem">
+          <div><strong>Budget:</strong> ${formatINR(prefs.budget_min)} – ${formatINR(prefs.budget_max)}</div>
+          <div><strong>Purpose:</strong> ${prefs.purpose === 'buy' ? '🔑 Buy' : '🏠 Rent'}</div>
+          <div><strong>Property:</strong> ${prefs.property_type}</div>
+          <div><strong>Area:</strong> ${prefs.locality_type}</div>
+          <div><strong>Family:</strong> ${prefs.family_status}</div>
+        </div>
+        <div>${sliders}</div>
+        <div style="margin-top:1rem;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-green btn-sm" onclick="reloadSearch(${JSON.stringify(prefs)})">🔁 Re-run This Search</button>
+          <a href="cities.html" class="btn btn-outline btn-sm">🏆 View Last Results</a>
+        </div>`;
+    }
+  </script>
+</body>
+</html>

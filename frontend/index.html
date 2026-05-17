@@ -3,45 +3,158 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CityFit Analyse</title>
-
+  <title>CityFit Analyse — Find Your Perfect Indian City</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <script src="nav.js"></script>
+  <script>renderNav('home');</script>
 
-  <div class="container">
-
-    <h1>CityFit Analyse</h1>
-
-    <div class="slider-box">
-
-      <label>Cost of Living</label>
-      <input type="range" min="0" max="100" value="50" id="cost">
-
-      <label>Safety</label>
-      <input type="range" min="0" max="100" value="50" id="safety">
-
-      <label>Internet Speed</label>
-      <input type="range" min="0" max="100" value="50" id="internet">
-
-      <label>Climate</label>
-      <input type="range" min="0" max="100" value="50" id="climate">
-
-      <label>Nightlife</label>
-      <input type="range" min="0" max="100" value="50" id="nightlife">
-
-      <button onclick="findCity()">
-        Find My City
-      </button>
-
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🤖 ML-Powered • K-Means Clustering</div>
+      <h1>Find Your Perfect <span class="highlight">Indian City</span> & Neighbourhood</h1>
+      <p>Tell us what matters most to you — budget, lifestyle, safety, climate — and our algorithm matches you with the best Indian cities and localities.</p>
+      <div class="hero-actions">
+        <a href="preferences.html" class="btn btn-primary btn-lg">🏠 Find My City</a>
+        <a href="signup.html" class="btn btn-secondary btn-lg">✨ Get Started Free</a>
+      </div>
     </div>
+  </section>
 
-    <div id="result"></div>
-
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-number">20+</div>
+      <div class="stat-label">Indian Cities</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">110+</div>
+      <div class="stat-label">Localities</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">8</div>
+      <div class="stat-label">Lifestyle Factors</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">K-Means</div>
+      <div class="stat-label">ML Algorithm</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Free to Use</div>
+    </div>
   </div>
 
-  <script src="script.js"></script>
+  <!-- Features -->
+  <section class="section section-center" style="background: var(--ivory-dark);">
+    <div class="container">
+      <h2 class="section-title">Why <span class="accent">CityFit Analyse?</span></h2>
+      <p class="section-sub">We combine machine learning with rich lifestyle data to find not just a city — but the exact neighbourhood that fits you.</p>
+      <div class="grid-3">
+        <div class="card" style="text-align:center">
+          <span class="feature-icon">🤖</span>
+          <h3>K-Means Clustering</h3>
+          <p>Cities are grouped into lifestyle clusters. Your preferences are matched against cluster centroids to find the best fit.</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <span class="feature-icon">📊</span>
+          <h3>Radar Chart Profiles</h3>
+          <p>Interactive radar charts show how each city scores across cost, safety, internet, climate, nightlife and culture at a glance.</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <span class="feature-icon">🏘️</span>
+          <h3>Locality Deep-Dive</h3>
+          <p>Go beyond cities — explore specific neighbourhoods within your chosen city with granular scores and property data.</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <span class="feature-icon">📄</span>
+          <h3>Smart Doc Upload</h3>
+          <p>Upload your income certificate or preference PDF — our system auto-extracts your budget and lifestyle signals to pre-fill the form.</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <span class="feature-icon">📞</span>
+          <h3>Property Contacts</h3>
+          <p>Get contact details of local property managers and real estate developers for shortlisted localities instantly.</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <span class="feature-icon">💾</span>
+          <h3>Save Your Searches</h3>
+          <p>Create an account to save your preference profiles and revisit your city shortlists anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- How It Works -->
+  <section class="section section-center">
+    <div class="container">
+      <h2 class="section-title">How It <span class="accent">Works</span></h2>
+      <p class="section-sub">Four simple steps from preferences to your perfect address.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Set Preferences</h4>
+          <p>Use sliders to tell us what matters — budget, safety, internet, nightlife and more.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>ML Clustering</h4>
+          <p>K-Means groups cities into clusters. Your vector is matched to the closest centroid.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Pick Your City</h4>
+          <p>Top 5 cities ranked by weighted similarity with radar charts and score breakdowns.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h4>Choose Locality</h4>
+          <p>Explore shortlisted neighbourhoods and connect with property managers directly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cities Preview -->
+  <section class="section section-center" style="background: var(--ivory-dark);">
+    <div class="container">
+      <h2 class="section-title">Covering <span class="accent">20 Indian Cities</span></h2>
+      <p class="section-sub">From metros to Karnataka's emerging semi-urban gems.</p>
+      <div class="grid-3" style="margin-bottom:2rem">
+        <div class="card" style="text-align:center; padding: 1.2rem;">
+          <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.5rem">🏙️ Metro Cities</div>
+          <div style="font-size:0.85rem;color:var(--text-secondary);line-height:2">Mumbai · Delhi · Bangalore · Hyderabad · Chennai · Pune · Kolkata · Ahmedabad</div>
+        </div>
+        <div class="card" style="text-align:center; padding: 1.2rem;">
+          <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.5rem">🌆 Tier-2 Cities</div>
+          <div style="font-size:0.85rem;color:var(--text-secondary);line-height:2">Jaipur · Surat · Lucknow · Kochi · Chandigarh · Indore · Goa</div>
+        </div>
+        <div class="card" style="text-align:center; padding: 1.2rem;">
+          <div style="font-size:1.1rem;font-weight:700;margin-bottom:0.5rem">🌿 Karnataka Cities</div>
+          <div style="font-size:0.85rem;color:var(--text-secondary);line-height:2">Mysore · Mandya · Tumkur · Hubli-Dharwad · Davangere</div>
+        </div>
+      </div>
+      <a href="preferences.html" class="btn btn-primary btn-lg">Start Exploring →</a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section section-center">
+    <div class="container" style="max-width:600px">
+      <h2 class="section-title">Ready to Find Your <span class="accent">Home City?</span></h2>
+      <p class="section-sub">It takes under 3 minutes. No credit card. Just tell us your lifestyle.</p>
+      <div class="hero-actions">
+        <a href="signup.html" class="btn btn-primary btn-lg">Create Free Account</a>
+        <a href="preferences.html" class="btn btn-outline btn-lg">Try Without Account</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div><span class="footer-brand">🏙️ CityFit Analyse</span> — ML & Web Technology Project</div>
+    <div style="margin-top:6px;font-size:0.78rem">K-Means Clustering · FastAPI · Chart.js · 20 Indian Cities · 110+ Localities</div>
+  </footer>
 </body>
 </html>

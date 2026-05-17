@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set Preferences — CityFit Analyse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <script src="nav.js"></script>
+  <script>renderNav('find');</script>
+
+  <div class="pref-page">
+    <div class="pref-container">
+
+      <!-- Progress -->
+      <div class="step-progress">
+        <div class="step-dot active" id="dot-1">1</div>
+        <div class="step-line" id="line-1"></div>
+        <div class="step-dot" id="dot-2">2</div>
+        <div class="step-line" id="line-2"></div>
+        <div class="step-dot" id="dot-3">3</div>
+        <div class="step-line" id="line-3"></div>
+        <div class="step-dot" id="dot-4">4</div>
+      </div>
+
+      <div class="pref-card">
+
+        <!-- Step 1: Basic Info -->
+        <div class="step-panel active" id="panel-1">
+          <h2>🏠 Basic Preferences</h2>
+          <p class="subtitle">Tell us a bit about your housing needs and budget.</p>
+
+          <div class="form-group">
+            <label>Purpose</label>
+            <span class="chip-label" style="display:none"></span>
+            <div class="chip-group" id="purpose-group">
+              <button class="chip selected" data-group="purpose-group" data-value="rent">🏠 Rent</button>
+              <button class="chip" data-group="purpose-group" data-value="buy">🔑 Buy</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Monthly Budget <span style="color:var(--text-muted);font-weight:400">(₹ per month)</span></label>
+            <div class="budget-display" id="budget-display">₹5,000 — ₹50,000</div>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom:0">
+                <label style="font-size:0.78rem;color:var(--text-muted)">Minimum</label>
+                <input type="number" id="budget_min" value="5000" min="0" step="1000" placeholder="Min ₹">
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label style="font-size:0.78rem;color:var(--text-muted)">Maximum</label>
+                <input type="number" id="budget_max" value="50000" min="0" step="1000" placeholder="Max ₹">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Family Status</label>
+            <div class="chip-group" id="family-group">
+              <button class="chip selected" data-group="family-group" data-value="single">👤 Single</button>
+              <button class="chip" data-group="family-group" data-value="couple">👫 Couple</button>
+              <button class="chip" data-group="family-group" data-value="family">👨‍👩‍👧 Family</button>
+              <button class="chip" data-group="family-group" data-value="student">🎓 Student</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Work Setup</label>
+            <div class="chip-group" id="work-group">
+              <button class="chip selected" data-group="work-group" data-value="office">🏢 Office</button>
+              <button class="chip" data-group="work-group" data-value="wfh">💻 Work from Home</button>
+              <button class="chip" data-group="work-group" data-value="hybrid">🔄 Hybrid</button>
+            </div>
+          </div>
+
+          <div class="pref-nav">
+            <span></span>
+            <button class="btn btn-primary" onclick="goStep(2)">Next: Location →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Location Preferences -->
+        <div class="step-panel" id="panel-2">
+          <h2>📍 Location Preferences</h2>
+          <p class="subtitle">What kind of area and property are you looking for?</p>
+
+          <div class="form-group">
+            <label>Locality Type</label>
+            <div class="chip-group" id="locality-group">
+              <button class="chip selected" data-group="locality-group" data-value="metropolitan">🏙️ Metropolitan</button>
+              <button class="chip" data-group="locality-group" data-value="suburban">🏘️ Suburban</button>
+              <button class="chip" data-group="locality-group" data-value="semi-urban">🌿 Semi-Urban</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Property Type</label>
+            <div class="chip-group" id="property-group">
+              <button class="chip selected" data-group="property-group" data-value="flat">🏢 Flat / Apartment</button>
+              <button class="chip" data-group="property-group" data-value="villa">🏡 Villa</button>
+              <button class="chip" data-group="property-group" data-value="independent">🏠 Independent House</button>
+              <button class="chip" data-group="property-group" data-value="studio">🛋️ Studio</button>
+              <button class="chip" data-group="property-group" data-value="pg">🛏️ PG / Room</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Preferred States / Regions</label>
+            <div class="chip-group" id="region-group" style="flex-wrap:wrap">
+              <button class="chip" data-group="region-group" data-value="south">🌴 South India</button>
+              <button class="chip" data-group="region-group" data-value="north">❄️ North India</button>
+              <button class="chip" data-group="region-group" data-value="west">🌊 West India</button>
+              <button class="chip" data-group="region-group" data-value="east">🎭 East India</button>
+              <button class="chip" data-group="region-group" data-value="karnataka">🏯 Karnataka</button>
+              <button class="chip selected" data-group="region-group" data-value="any">🌏 Any Region</button>
+            </div>
+          </div>
+
+          <div class="pref-nav">
+            <button class="btn btn-outline" onclick="goStep(1)">← Back</button>
+            <button class="btn btn-primary" onclick="goStep(3)">Next: Lifestyle →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Lifestyle Priorities -->
+        <div class="step-panel" id="panel-3">
+          <h2>⚖️ Lifestyle Priorities</h2>
+          <p class="subtitle">Use the sliders to rate how important each factor is to you (1 = low, 10 = high).</p>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>💰 Cost Affordability</span>
+              <div class="slider-val" id="val_cost">5</div>
+            </div>
+            <input type="range" id="cost" min="1" max="10" value="5">
+            <div class="slider-hints"><span>Not important</span><span>Very important</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>🛡️ Safety & Security</span>
+              <div class="slider-val" id="val_safety">5</div>
+            </div>
+            <input type="range" id="safety" min="1" max="10" value="5">
+            <div class="slider-hints"><span>Not important</span><span>Very important</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>🌐 Internet Speed</span>
+              <div class="slider-val" id="val_internet">5</div>
+            </div>
+            <input type="range" id="internet" min="1" max="10" value="5">
+            <div class="slider-hints"><span>Not important</span><span>Very important</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>🌤️ Pleasant Climate</span>
+              <div class="slider-val" id="val_climate">5</div>
+            </div>
+            <input type="range" id="climate" min="1" max="10" value="5">
+            <div class="slider-hints"><span>Not important</span><span>Very important</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>🎉 Nightlife & Entertainment</span>
+              <div class="slider-val" id="val_nightlife">5</div>
+            </div>
+            <input type="range" id="nightlife" min="1" max="10" value="5">
+            <div class="slider-hints"><span>Not important</span><span>Very important</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>🏛️ Cultural Scene</span>
+              <div class="slider-val" id="val_culture">5</div>
+            </div>
+            <input type="range" id="culture" min="1" max="10" value="5">
+            <div class="slider-hints"><span>Not important</span><span>Very important</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>💼 Job Market</span>
+              <div class="slider-val" id="val_job">5</div>
+            </div>
+            <input type="range" id="job" min="1" max="10" value="5">
+            <div class="slider-hints"><span>Not important</span><span>Very important</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>🏥 Healthcare Access</span>
+              <div class="slider-val" id="val_health">5</div>
+            </div>
+            <input type="range" id="health" min="1" max="10" value="5">
+            <div class="slider-hints"><span>Not important</span><span>Very important</span></div>
+          </div>
+
+          <div class="pref-nav">
+            <button class="btn btn-outline" onclick="goStep(2)">← Back</button>
+            <button class="btn btn-primary" onclick="goStep(4)">Next: Upload Doc →</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Document Upload -->
+        <div class="step-panel" id="panel-4">
+          <h2>📄 Upload Document <span style="font-size:0.85rem;font-weight:400;color:var(--text-muted)">(Optional)</span></h2>
+          <p class="subtitle">Upload an income certificate, bank statement, or preference document. Our ML system extracts your budget and lifestyle signals to auto-fill preferences.</p>
+
+          <div class="upload-zone" id="upload-zone" onclick="document.getElementById('doc-input').click()">
+            <div class="upload-icon">📂</div>
+            <p><strong>Click to upload</strong> or drag & drop</p>
+            <p class="hint">Supported: PDF, TXT, DOC · Max 5 MB</p>
+          </div>
+          <input type="file" id="doc-input" accept=".pdf,.txt,.doc,.docx" style="display:none" onchange="handleFileUpload(this)">
+
+          <div id="upload-result" class="hidden"></div>
+
+          <div style="margin-top:2rem;padding:1rem;background:var(--ivory-dark);border-radius:var(--radius);border:1px solid var(--border)">
+            <p style="font-size:0.85rem;font-weight:600;margin-bottom:0.5rem">💡 What does the document upload do?</p>
+            <p style="font-size:0.82rem;color:var(--text-secondary)">Our system reads your document and looks for keywords like budget amounts, property preferences, work style, and lifestyle preferences. It then auto-applies them to your preference sliders — you can always adjust afterwards.</p>
+          </div>
+
+          <div class="pref-nav">
+            <button class="btn btn-outline" onclick="goStep(3)">← Back</button>
+            <button class="btn btn-green btn-lg" onclick="findCities()">🔍 Find My City</button>
+          </div>
+        </div>
+
+      </div><!-- /pref-card -->
+    </div><!-- /pref-container -->
+  </div>
+
+  <script>
+    let currentStep = 1;
+
+    initChips();
+    initSliders();
+
+    // Update budget display
+    ['budget_min','budget_max'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateBudgetDisplay);
+    });
+
+    function updateBudgetDisplay() {
+      const min = parseInt(document.getElementById('budget_min').value) || 0;
+      const max = parseInt(document.getElementById('budget_max').value) || 0;
+      document.getElementById('budget-display').textContent = formatINR(min) + ' — ' + formatINR(max);
+    }
+
+    function goStep(n) {
+      // Validate step 1
+      if (n > 1 && currentStep === 1) {
+        const max = parseInt(document.getElementById('budget_max').value);
+        if (!max || max < 1000) { showToast('Please enter a valid max budget.', 'error'); return; }
+      }
+
+      document.getElementById('panel-' + currentStep).classList.remove('active');
+      document.getElementById('dot-' + currentStep).classList.remove('active');
+      document.getElementById('dot-' + currentStep).classList.add('done');
+
+      if (currentStep < n) {
+        for (let i = currentStep; i < n; i++) {
+          const line = document.getElementById('line-' + i);
+          if (line) line.classList.add('done');
+        }
+      }
+
+      currentStep = n;
+      document.getElementById('panel-' + n).classList.add('active');
+      const dot = document.getElementById('dot-' + n);
+      dot.classList.remove('done');
+      dot.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Drag & drop
+    const zone = document.getElementById('upload-zone');
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault(); zone.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0]);
+    });
+
+    function handleFileUpload(input) {
+      if (input.files[0]) processFile(input.files[0]);
+    }
+
+    async function processFile(file) {
+      if (file.size > 5 * 1024 * 1024) { showToast('File too large. Max 5 MB.', 'error'); return; }
+      const resultEl = document.getElementById('upload-result');
+      resultEl.className = 'upload-success';
+      resultEl.innerHTML = '⏳ Parsing document…';
+
+      const fd = new FormData();
+      fd.append('file', file);
+
+      try {
+        const res = await fetch(API + '/upload-doc', { method: 'POST', body: fd });
+        const data = await res.json();
+        const prefs = data.extracted_preferences || {};
+
+        let applied = [];
+        if (prefs.budget_max) { document.getElementById('budget_max').value = prefs.budget_max; updateBudgetDisplay(); applied.push('Budget'); }
+        if (prefs.budget_min) { document.getElementById('budget_min').value = prefs.budget_min; updateBudgetDisplay(); }
+        if (prefs.property_type) { chipSelect('property-group', prefs.property_type); applied.push('Property type'); }
+        if (prefs.locality_type) { chipSelect('locality-group', prefs.locality_type); applied.push('Locality type'); }
+        if (prefs.purpose) { chipSelect('purpose-group', prefs.purpose); }
+        if (prefs.family_status) { chipSelect('family-group', prefs.family_status); }
+        if (prefs.safety_priority) { document.getElementById('safety').value = prefs.safety_priority; updateSlider(document.getElementById('safety')); applied.push('Safety priority'); }
+        if (prefs.internet_need) { document.getElementById('internet').value = prefs.internet_need; updateSlider(document.getElementById('internet')); applied.push('Internet need'); }
+        if (prefs.nightlife_desire) { document.getElementById('nightlife').value = prefs.nightlife_desire; updateSlider(document.getElementById('nightlife')); }
+        if (prefs.cost_sensitivity) { document.getElementById('cost').value = prefs.cost_sensitivity; updateSlider(document.getElementById('cost')); applied.push('Cost sensitivity'); }
+        if (prefs.healthcare_need) { document.getElementById('health').value = prefs.healthcare_need; updateSlider(document.getElementById('health')); }
+
+        if (applied.length > 0) {
+          resultEl.innerHTML = '✅ <strong>Extracted successfully!</strong> Applied: ' + applied.join(', ') + '. You can adjust the sliders in Step 3.';
+        } else {
+          resultEl.innerHTML = '📄 Document parsed but no clear preferences found. Please set them manually using the sliders.';
+        }
+      } catch (e) {
+        resultEl.innerHTML = '⚠️ Could not parse the document. Please set preferences manually.';
+      }
+    }
+
+    function collectPrefs() {
+      return {
+        budget_min: parseInt(document.getElementById('budget_min').value) || 0,
+        budget_max: parseInt(document.getElementById('budget_max').value) || 50000,
+        purpose: getChipValue('purpose-group') || 'rent',
+        property_type: getChipValue('property-group') || 'flat',
+        locality_type: getChipValue('locality-group') || 'metropolitan',
+        family_status: getChipValue('family-group') || 'single',
+        cost_sensitivity: parseFloat(document.getElementById('cost').value),
+        safety_priority: parseFloat(document.getElementById('safety').value),
+        internet_need: parseFloat(document.getElementById('internet').value),
+        climate_preference: parseFloat(document.getElementById('climate').value),
+        nightlife_desire: parseFloat(document.getElementById('nightlife').value),
+        culture_preference: parseFloat(document.getElementById('culture').value),
+        job_market_need: parseFloat(document.getElementById('job').value),
+        healthcare_need: parseFloat(document.getElementById('health').value),
+      };
+    }
+
+    function findCities() {
+      const prefs = collectPrefs();
+      sessionStorage.setItem('cityfit_prefs', JSON.stringify(prefs));
+
+      // Save profile if logged in
+      const user = getUser();
+      if (user) {
+        apiFetch('/save-profile', {
+          method: 'POST',
+          body: JSON.stringify({ ...prefs, username: user.username, profile_name: 'Search ' + new Date().toLocaleDateString('en-IN') }),
+        }).catch(() => {});
+      }
+
+      window.location.href = 'cities.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City Recommendations — CityFit Analyse</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <script src="nav.js"></script>
+  <script>renderNav('find');</script>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Running K-Means Clustering…</div>
+    <div style="display:flex;flex-direction:column;gap:6px;text-align:center">
+      <div class="loading-step" style="animation-delay:0.3s">📊 Normalising city feature vectors</div>
+      <div class="loading-step" style="animation-delay:0.9s">🤖 Fitting K-Means (k=4 clusters)</div>
+      <div class="loading-step" style="animation-delay:1.5s">🎯 Matching your preference vector</div>
+      <div class="loading-step" style="animation-delay:2.1s">🏆 Ranking top cities by weighted similarity</div>
+    </div>
+  </div>
+
+  <!-- Main Results -->
+  <div class="results-page">
+    <div class="container">
+
+      <div class="results-header" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem">
+        <div>
+          <h2>🏆 Your Top City Matches</h2>
+          <p id="result-subtitle">Ranked by K-Means cluster proximity + weighted lifestyle similarity</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="preferences.html" class="btn btn-outline btn-sm">✏️ Adjust Preferences</a>
+        </div>
+      </div>
+
+      <div id="cities-list"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">🔍</div>
+        <h3>No preferences found</h3>
+        <p>Please set your preferences first.</p>
+        <a href="preferences.html" class="btn btn-primary mt-2">Set Preferences</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div><span class="footer-brand">🏙️ CityFit Analyse</span> — ML & Web Technology Project</div>
+  </footer>
+
+  <script>
+    const LABELS = ['Cost', 'Safety', 'Internet', 'Climate', 'Nightlife', 'Culture'];
+    const SCORE_LABELS = {
+      cost_of_living: 'Affordability', safety: 'Safety', internet: 'Internet',
+      climate: 'Climate', nightlife: 'Nightlife', culture: 'Culture',
+      job_market: 'Job Market', healthcare: 'Healthcare'
+    };
+
+    showLoading(true);
+
+    const prefs = JSON.parse(sessionStorage.getItem('cityfit_prefs') || 'null');
+
+    if (!prefs) {
+      showLoading(false);
+      document.getElementById('empty-state').classList.remove('hidden');
+    } else {
+      // Artificial delay to show the ML loading steps
+      setTimeout(() => loadCities(), 2400);
+    }
+
+    async function loadCities() {
+      try {
+        const data = await apiFetch('/recommend/cities', {
+          method: 'POST',
+          body: JSON.stringify(prefs),
+        });
+        showLoading(false);
+        renderCities(data.recommended_cities);
+      } catch (e) {
+        showLoading(false);
+        showToast('Could not connect to backend. Is the server running?', 'error');
+        document.getElementById('empty-state').classList.remove('hidden');
+      }
+    }
+
+    function renderCities(cities) {
+      const container = document.getElementById('cities-list');
+      if (!cities || cities.length === 0) {
+        document.getElementById('empty-state').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('result-subtitle').textContent =
+        `${cities.length} cities matched via K-Means clustering + weighted similarity · Click "Explore Localities" to dive deeper`;
+
+      container.innerHTML = cities.map((city, idx) => buildCityCard(city, idx)).join('');
+
+      // Render radar charts after DOM insert
+      cities.forEach((city, idx) => {
+        renderRadar('radar-' + idx, city);
+      });
+    }
+
+    function buildCityCard(city, idx) {
+      const scores = city.scores;
+      const topMatchLabels = (city.top_matches || []).map(k =>
+        `<span class="match-tag">${SCORE_LABELS[k] || k}</span>`
+      ).join('');
+
+      const scoreBars = Object.entries(SCORE_LABELS).map(([key, label]) => {
+        const val = scores[key] || 0;
+        const cls = scoreClass(val);
+        return `
+          <div class="score-bar-row">
+            <div class="score-bar-label">${label}</div>
+            <div class="score-bar-track">
+              <div class="score-bar-fill ${cls}" style="width:${val}%"></div>
+            </div>
+            <div class="score-bar-val">${val}</div>
+          </div>`;
+      }).join('');
+
+      const rank = ['🥇','🥈','🥉','4️⃣','5️⃣'][idx] || `#${idx+1}`;
+
+      return `
+        <div class="city-card">
+          <div class="city-card-header">
+            <div class="city-emoji">${city.image_emoji || '🏙️'}</div>
+            <div class="city-card-header-info">
+              <h3>${rank} ${city.name}</h3>
+              <div class="state">📍 ${city.state} · ${city.type}</div>
+              <div class="city-vibe">"${city.vibe}"</div>
+            </div>
+            <div class="match-badge">${city.match_score}% Match</div>
+          </div>
+
+          <div class="city-card-body">
+            <div class="city-card-meta">
+              <div class="score-bars">${scoreBars}</div>
+              <div class="top-matches">
+                <p>✅ Best for your priorities:</p>
+                <div class="match-tags">${topMatchLabels}</div>
+              </div>
+              <div style="font-size:0.82rem;color:var(--text-secondary);border-top:1px solid var(--border);padding-top:0.7rem;margin-top:0.3rem">
+                <strong>Known for:</strong> ${(city.famous_for || []).slice(0,3).join(' · ')}
+              </div>
+            </div>
+            <div class="city-chart-wrap">
+              <canvas id="radar-${idx}" width="240" height="240"></canvas>
+            </div>
+          </div>
+
+          <div class="city-card-footer">
+            <div class="rent-info">
+              Rent 1BHK: <strong>${formatINR(city.avg_rent['1bhk'])}/mo</strong> &nbsp;·&nbsp;
+              Buy: <strong>${formatINR(city.avg_buy_price_sqft)}/sqft</strong>
+            </div>
+            <button class="btn btn-green btn-sm" onclick="exploreLocalities('${city.id}', '${city.name}')">
+              🏘️ Explore Localities
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function renderRadar(canvasId, city) {
+      const ctx = document.getElementById(canvasId);
+      if (!ctx) return;
+      const s = city.scores;
+      new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: LABELS,
+          datasets: [{
+            label: city.name,
+            data: [s.cost_of_living, s.safety, s.internet, s.climate, s.nightlife, s.culture],
+            borderColor: '#E8871A',
+            backgroundColor: 'rgba(232,135,26,0.15)',
+            borderWidth: 2,
+            pointBackgroundColor: '#E8871A',
+            pointBorderColor: '#fff',
+            pointRadius: 4,
+          }]
+        },
+        options: {
+          responsive: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            r: {
+              min: 0, max: 100,
+              ticks: { display: false, stepSize: 25 },
+              grid: { color: 'rgba(0,0,0,0.07)' },
+              angleLines: { color: 'rgba(0,0,0,0.07)' },
+              pointLabels: { font: { size: 10 }, color: '#7B4F2E' }
+            }
+          }
+        }
+      });
+    }
+
+    function exploreLocalities(cityId, cityName) {
+      sessionStorage.setItem('cityfit_selected_city', JSON.stringify({ id: cityId, name: cityName }));
+      window.location.href = 'localities.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — CityFit Analyse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <script src="nav.js"></script>
+  <script>renderNav('');</script>
+
+  <div class="form-page">
+    <div class="form-card">
+      <div style="text-align:center;margin-bottom:1.5rem;font-size:2rem">🏙️</div>
+      <h2 style="text-align:center">Welcome Back</h2>
+      <p class="subtitle" style="text-align:center">Log in to access your saved searches and profiles</p>
+
+      <div id="alert" class="hidden"></div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;margin-bottom:1rem">
+        <span style="font-size:0.8rem;color:var(--text-muted)">Demo: any username + password you signed up with</span>
+      </div>
+
+      <button class="btn btn-primary w-full" id="login-btn" onclick="doLogin()">Login →</button>
+
+      <div class="form-divider">or</div>
+      <a href="preferences.html" class="btn btn-outline w-full" style="justify-content:center">Continue Without Account</a>
+
+      <div class="form-link">Don't have an account? <a href="signup.html">Sign up free</a></div>
+    </div>
+  </div>
+
+  <script>
+    // Redirect if already logged in
+    if (getUser()) window.location.href = 'profile.html';
+
+    document.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+    async function doLogin() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const alertEl = document.getElementById('alert');
+      const btn = document.getElementById('login-btn');
+
+      if (!username || !password) {
+        showAlert('Please fill in all fields.', 'error'); return;
+      }
+
+      btn.textContent = 'Logging in…';
+      btn.disabled = true;
+
+      try {
+        const data = await apiFetch('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ username, password }),
+        });
+        setUser(data);
+        showToast('Welcome back, ' + (data.full_name || data.username) + '!', 'success');
+        setTimeout(() => window.location.href = 'preferences.html', 800);
+      } catch (err) {
+        showAlert(err.message || 'Login failed. Check your credentials.', 'error');
+        btn.textContent = 'Login →';
+        btn.disabled = false;
+      }
+    }
+
+    function showAlert(msg, type) {
+      const el = document.getElementById('alert');
+      el.className = `alert alert-${type}`;
+      el.textContent = msg;
+    }
+  </script>
+</body>
+</html>
