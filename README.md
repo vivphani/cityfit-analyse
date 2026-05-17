@@ -213,10 +213,4 @@ Explore Localities
 
 ---
 
-## 👨‍💻 Author
-
-**Viv Phani** — ML & Web Technology Course Project
-
----
-
 *Data is curated/enriched for demonstration. Property contacts are fabricated.*
